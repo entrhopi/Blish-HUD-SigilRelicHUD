@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsHint" xml:space="preserve">
+    <value>Muestra los sigilos y la reliquia equipados en tu personaje activo junto a la barra de habilidades. Pasa el cursor sobre un icono para ver su nombre y efecto.</value>
+  </data>
+  <data name="StatusWaitingForCharacter" xml:space="preserve">
+    <value>Esperando a que se inicie sesión con un personaje…</value>
+  </data>
+  <data name="StatusWaitingForApi" xml:space="preserve">
+    <value>Esperando a que Blish HUD proporcione un subtoken de API con el permiso «characters». Asegúrate de que haya una clave de API con el permiso «characters» registrada en Blish HUD.</value>
+  </data>
+  <data name="StatusLoading" xml:space="preserve">
+    <value>Cargando el equipo de {0}…</value>
+  </data>
+  <data name="StatusLoaded" xml:space="preserve">
+    <value>Mostrando el equipo de {0} (última actualización: {1}).</value>
+  </data>
+  <data name="StatusError" xml:space="preserve">
+    <value>No se pudo cargar el equipo de {0}: {1}</value>
+  </data>
+  <data name="ShowOverlayLabel" xml:space="preserve">
+    <value>Mostrar superposición</value>
+  </data>
+  <data name="ShowOverlayDescription" xml:space="preserve">
+    <value>Muestra los iconos de los sigilos y la reliquia junto a la barra de habilidades.</value>
+  </data>
+  <data name="ShowRelicLabel" xml:space="preserve">
+    <value>Mostrar reliquia</value>
+  </data>
+  <data name="ShowRelicDescription" xml:space="preserve">
+    <value>Muestra la reliquia equipada en la superposición.</value>
+  </data>
+  <data name="ShowWeaponSet2Label" xml:space="preserve">
+    <value>Mostrar conjunto de armas 2</value>
+  </data>
+  <data name="ShowWeaponSet2Description" xml:space="preserve">
+    <value>Muestra los sigilos equipados en tu segundo conjunto de armas.</value>
+  </data>
+  <data name="ShowAquaticLabel" xml:space="preserve">
+    <value>Mostrar sigilos acuáticos</value>
+  </data>
+  <data name="ShowAquaticDescription" xml:space="preserve">
+    <value>Muestra los sigilos equipados en tus armas acuáticas. El grupo se oculta si no hay sigilos acuáticos equipados.</value>
+  </data>
+  <data name="ShowTooltipsLabel" xml:space="preserve">
+    <value>Mostrar información sobre herramientas</value>
+  </data>
+  <data name="ShowTooltipsDescription" xml:space="preserve">
+    <value>Muestra el nombre y el efecto del objeto al pasar el cursor sobre un icono.</value>
+  </data>
+  <data name="OffsetXLabel" xml:space="preserve">
+    <value>Desplazamiento horizontal</value>
+  </data>
+  <data name="OffsetXDescription" xml:space="preserve">
+    <value>Mueve la superposición hacia la izquierda o la derecha desde su posición predeterminada junto a la barra de habilidades.</value>
+  </data>
+  <data name="OffsetYLabel" xml:space="preserve">
+    <value>Desplazamiento vertical</value>
+  </data>
+  <data name="OffsetYDescription" xml:space="preserve">
+    <value>Mueve la superposición hacia arriba o hacia abajo desde su posición predeterminada junto a la barra de habilidades.</value>
+  </data>
+  <data name="ResetOffsetButton" xml:space="preserve">
+    <value>Restablecer desplazamiento</value>
+  </data>
+  <data name="ResetOffsetTooltip" xml:space="preserve">
+    <value>Devuelve la superposición a su posición predeterminada junto a la barra de habilidades.</value>
+  </data>
+  <data name="GroupWeaponSet1" xml:space="preserve">
+    <value>Conjunto de armas 1</value>
+  </data>
+  <data name="GroupWeaponSet2" xml:space="preserve">
+    <value>Conjunto de armas 2</value>
+  </data>
+  <data name="GroupAquatic" xml:space="preserve">
+    <value>Acuático</value>
+  </data>
+  <data name="GroupRelic" xml:space="preserve">
+    <value>Reliquia</value>
+  </data>
+  <data name="SlotSigil1" xml:space="preserve">
+    <value>Sigilo 1</value>
+  </data>
+  <data name="SlotSigil2" xml:space="preserve">
+    <value>Sigilo 2</value>
+  </data>
+  <data name="SlotFormat" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="UnknownItem" xml:space="preserve">
+    <value>Objeto {0}</value>
+  </data>
+</root>
