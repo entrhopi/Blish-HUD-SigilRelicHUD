@@ -65,7 +65,20 @@
     <None Include="ref\_instructions.txt" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="EquipmentModels.cs" />
+    <Compile Include="EquipmentService.cs" />
+    <Compile Include="ItemCache.cs" />
     <Compile Include="Module.cs" />
+    <Compile Include="SigilRelicHUDSettingsView.cs" />
+    <Compile Include="SigilRelicHUDStrings.cs" />
+    <Compile Include="SigilRelicOverlay.cs" />
+    <Compile Include="SkillBarAnchor.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Strings\Common.resx" />
+    <EmbeddedResource Include="Strings\Common.de.resx" />
+    <EmbeddedResource Include="Strings\Common.fr.resx" />
+    <EmbeddedResource Include="Strings\Common.es.resx" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="AsyncClipboardService, Version=1.7.1.0, Culture=neutral, processorArchitecture=MSIL">

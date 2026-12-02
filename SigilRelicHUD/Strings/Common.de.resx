@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsHint" xml:space="preserve">
+    <value>Zeigt die Sigille und das Relikt deines aktiven Charakters neben der Skillleiste. Fahre mit der Maus über ein Symbol, um Namen und Effekt zu sehen.</value>
+  </data>
+  <data name="StatusWaitingForCharacter" xml:space="preserve">
+    <value>Warte auf einen angemeldeten Charakter…</value>
+  </data>
+  <data name="StatusWaitingForApi" xml:space="preserve">
+    <value>Warte auf ein API-Subtoken von Blish HUD mit der Berechtigung „characters“. Stelle sicher, dass ein API-Schlüssel mit der Berechtigung „characters“ in Blish HUD hinterlegt ist.</value>
+  </data>
+  <data name="StatusLoading" xml:space="preserve">
+    <value>Lade Ausrüstung von {0}…</value>
+  </data>
+  <data name="StatusLoaded" xml:space="preserve">
+    <value>Zeige Ausrüstung von {0} (zuletzt aktualisiert {1}).</value>
+  </data>
+  <data name="StatusError" xml:space="preserve">
+    <value>Ausrüstung von {0} konnte nicht geladen werden: {1}</value>
+  </data>
+  <data name="ShowOverlayLabel" xml:space="preserve">
+    <value>Overlay anzeigen</value>
+  </data>
+  <data name="ShowOverlayDescription" xml:space="preserve">
+    <value>Zeigt die Sigil- und Relikt-Symbole neben der Skillleiste.</value>
+  </data>
+  <data name="ShowRelicLabel" xml:space="preserve">
+    <value>Relikt anzeigen</value>
+  </data>
+  <data name="ShowRelicDescription" xml:space="preserve">
+    <value>Zeigt das ausgerüstete Relikt im Overlay.</value>
+  </data>
+  <data name="ShowWeaponSet2Label" xml:space="preserve">
+    <value>Waffenset 2 anzeigen</value>
+  </data>
+  <data name="ShowWeaponSet2Description" xml:space="preserve">
+    <value>Zeigt die Sigille des zweiten Waffensets.</value>
+  </data>
+  <data name="ShowAquaticLabel" xml:space="preserve">
+    <value>Wassersigille anzeigen</value>
+  </data>
+  <data name="ShowAquaticDescription" xml:space="preserve">
+    <value>Zeigt die Sigille der Wasserwaffen. Die Gruppe wird ausgeblendet, wenn keine Wassersigille ausgerüstet sind.</value>
+  </data>
+  <data name="ShowTooltipsLabel" xml:space="preserve">
+    <value>Tooltips anzeigen</value>
+  </data>
+  <data name="ShowTooltipsDescription" xml:space="preserve">
+    <value>Zeigt Namen und Effekt des Gegenstands beim Überfahren eines Symbols.</value>
+  </data>
+  <data name="OffsetXLabel" xml:space="preserve">
+    <value>Horizontaler Versatz</value>
+  </data>
+  <data name="OffsetXDescription" xml:space="preserve">
+    <value>Verschiebt das Overlay von der Standardposition neben der Skillleiste nach links oder rechts.</value>
+  </data>
+  <data name="OffsetYLabel" xml:space="preserve">
+    <value>Vertikaler Versatz</value>
+  </data>
+  <data name="OffsetYDescription" xml:space="preserve">
+    <value>Verschiebt das Overlay von der Standardposition neben der Skillleiste nach oben oder unten.</value>
+  </data>
+  <data name="ResetOffsetButton" xml:space="preserve">
+    <value>Versatz zurücksetzen</value>
+  </data>
+  <data name="ResetOffsetTooltip" xml:space="preserve">
+    <value>Setzt das Overlay auf die Standardposition neben der Skillleiste zurück.</value>
+  </data>
+  <data name="GroupWeaponSet1" xml:space="preserve">
+    <value>Waffenset 1</value>
+  </data>
+  <data name="GroupWeaponSet2" xml:space="preserve">
+    <value>Waffenset 2</value>
+  </data>
+  <data name="GroupAquatic" xml:space="preserve">
+    <value>Wasser</value>
+  </data>
+  <data name="GroupRelic" xml:space="preserve">
+    <value>Relikt</value>
+  </data>
+  <data name="SlotSigil1" xml:space="preserve">
+    <value>Sigill 1</value>
+  </data>
+  <data name="SlotSigil2" xml:space="preserve">
+    <value>Sigill 2</value>
+  </data>
+  <data name="SlotFormat" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="UnknownItem" xml:space="preserve">
+    <value>Gegenstand {0}</value>
+  </data>
+</root>
