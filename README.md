@@ -1,19 +1,30 @@
 # Blish-HUD-SigilRelicHUD
 
-A Blish HUD module that shows the sigils and relic equipped on your active character next to the skill bar.
+A Blish HUD module that shows the sigils and relic equipped on your active character next to the skill bar, so you notice when a fight-specific sigil is still equipped.
 
 ## Features
 
-- Shows the sigils of both weapon sets, the aquatic weapons (when equipped) and the relic for the active character, grouped in a row next to the skill bar.
-- Hovering an icon shows the item name and its effect.
-- Positioned automatically next to the weapon skill bar and follows UI size, UI scale and resolution changes; adjustable X/Y offset.
+- **Equipped sigils and relic next to the skill bar**: shows the sigils of weapon set 1 and weapon set 2, the aquatic weapon sigils (when any are equipped) and the relic, grouped in a single icon row. Empty slots and groups are hidden.
+- **Hover tooltips**: hovering an icon shows the item name, the weapon set and sigil slot (or relic) and the effect text from the API.
+- **Anchored positioning**: the row is anchored above the weapon skill bar and follows UI size, UI scale and resolution changes. Horizontal and vertical offset settings fine-tune its position; **Reset Offset** returns it to the default position.
+- **Visibility settings**: toggle the whole overlay, the relic, weapon set 2, aquatic sigils and tooltips independently.
+- **Automatic refresh**: equipment is loaded for the active character (from Mumble), refreshed immediately on character changes and polled every 30 seconds while in game. Item names, icons and effects are cached per language so only new item IDs are requested.
+- Localized for English, German, French and Spanish, following Blish HUD's configured language.
+
+## How it works
+
+- Uses Blish HUD's `Gw2ApiManager` subtoken with the `characters` API permission to call `/v2/characters/:id/equipment` and reads the active equipment tab (legendary armory entries from inactive tabs are ignored).
+- Weapon sigils come from the `upgrades` array of the weapon slots (`WeaponA1`/`WeaponA2`, `WeaponB1`/`WeaponB2`, `WeaponAquaticA`/`WeaponAquaticB`); the relic comes from the `Relic` slot.
+- Item names, icons and effect texts are resolved from `/v2/items`. Sigil effects are read from the upgrade component's infix upgrade buff description, relic effects from the item description.
+- Icons are loaded through Blish HUD's render service texture cache.
+- The overlay hides while no character is logged in or the map is open.
 
 ## Usage
 
 1. Build or install `SigilRelicHUD.bhm` into Blish HUD.
 2. Make sure Blish HUD has an API key with the **characters** permission registered.
 3. Enable **Sigil & Relic HUD** in the module list and approve the `characters` API permission.
-4. Log in to a character; the equipped sigils and relic appear next to the skill bar.
+4. Log in to a character; the equipped sigils and relic appear next to the skill bar. Visibility, tooltips and the X/Y offset can be changed in the module settings.
 
 ## Building
 
@@ -28,3 +39,4 @@ NuGet packages are restored from `SigilRelicHUD/packages.config` into `SigilReli
 ## Requirements
 
 - Blish HUD 1.3.2 or newer.
+- A Guild Wars 2 API key with the `characters` permission registered in Blish HUD.

@@ -178,14 +178,14 @@ namespace entrhopi.SigilRelicHUD
 
                 bool equipmentChanged = !EquipmentEquals(_equipment, result.Equipment);
 
-                _equipment        = result.Equipment;
+                if (equipmentChanged) {
+                    _equipment = result.Equipment;
+                    LogEquipment(_equipment);
+                }
+
                 _status           = EquipmentStatus.Loaded;
                 _errorMessage     = null;
                 _lastUpdatedLocal = DateTime.Now;
-
-                if (equipmentChanged) {
-                    LogEquipment(_equipment);
-                }
 
                 RaiseChanged();
                 return;
