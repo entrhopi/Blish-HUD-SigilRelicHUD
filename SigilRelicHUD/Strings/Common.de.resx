@@ -19,7 +19,7 @@
     <value>Warte auf einen angemeldeten Charakter…</value>
   </data>
   <data name="StatusWaitingForApi" xml:space="preserve">
-    <value>Warte auf ein API-Subtoken von Blish HUD mit der Berechtigung „characters“. Stelle sicher, dass ein API-Schlüssel mit der Berechtigung „characters“ in Blish HUD hinterlegt ist.</value>
+    <value>Warte auf ein API-Subtoken von Blish HUD mit den Berechtigungen „characters“ und „inventories“. Stelle sicher, dass ein API-Schlüssel mit beiden Berechtigungen in Blish HUD hinterlegt ist.</value>
   </data>
   <data name="StatusLoading" xml:space="preserve">
     <value>Lade Ausrüstung von {0}…</value>

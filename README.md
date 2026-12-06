@@ -13,7 +13,7 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 
 ## How it works
 
-- Uses Blish HUD's `Gw2ApiManager` subtoken with the `characters` API permission to call `/v2/characters/:id/equipment` and reads the active equipment tab (legendary armory entries from inactive tabs are ignored).
+- Uses Blish HUD's `Gw2ApiManager` subtoken with the `characters` and `inventories` API permissions (the GW2 API requires one of `builds`/`inventories` in addition to `characters` for the equipment endpoint) to call `/v2/characters/:id/equipment` and reads the active equipment tab (legendary armory entries from inactive tabs are ignored).
 - Weapon sigils come from the `upgrades` array of the weapon slots (`WeaponA1`/`WeaponA2`, `WeaponB1`/`WeaponB2`, `WeaponAquaticA`/`WeaponAquaticB`); the relic comes from the `Relic` slot.
 - Item names, icons and effect texts are resolved from `/v2/items`. Sigil effects are read from the upgrade component's infix upgrade buff description, relic effects from the item description.
 - Icons are loaded through Blish HUD's render service texture cache.
@@ -22,8 +22,8 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 ## Usage
 
 1. Build or install `SigilRelicHUD.bhm` into Blish HUD.
-2. Make sure Blish HUD has an API key with the **characters** permission registered.
-3. Enable **Sigil & Relic HUD** in the module list and approve the `characters` API permission.
+2. Make sure Blish HUD has an API key with the **characters** and **inventories** permissions registered.
+3. Enable **Sigil & Relic HUD** in the module list and approve the `characters` and `inventories` API permissions.
 4. Log in to a character; the equipped sigils and relic appear next to the skill bar. Visibility, tooltips and the X/Y offset can be changed in the module settings.
 
 ## Building
@@ -39,4 +39,4 @@ NuGet packages are restored from `SigilRelicHUD/packages.config` into `SigilReli
 ## Requirements
 
 - Blish HUD 1.3.2 or newer.
-- A Guild Wars 2 API key with the `characters` permission registered in Blish HUD.
+- A Guild Wars 2 API key with the `characters` and `inventories` permissions registered in Blish HUD.

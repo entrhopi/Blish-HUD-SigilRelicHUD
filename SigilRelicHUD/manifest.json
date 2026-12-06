@@ -23,6 +23,10 @@
     "characters": {
       "optional": false,
       "details": "Required to read the equipped sigils and relic of your active character."
+    },
+    "inventories": {
+      "optional": false,
+      "details": "Required by the Guild Wars 2 API, together with the characters permission, to read equipped items."
     }
   }
 }
