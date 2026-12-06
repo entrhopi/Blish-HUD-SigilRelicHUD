@@ -19,7 +19,7 @@
     <value>Esperando a que se inicie sesión con un personaje…</value>
   </data>
   <data name="StatusWaitingForApi" xml:space="preserve">
-    <value>Esperando a que Blish HUD proporcione un subtoken de API con el permiso «characters». Asegúrate de que haya una clave de API con el permiso «characters» registrada en Blish HUD.</value>
+    <value>Esperando a que Blish HUD proporcione un subtoken de API con los permisos «characters» e «inventories». Asegúrate de que haya una clave de API con ambos permisos registrada en Blish HUD.</value>
   </data>
   <data name="StatusLoading" xml:space="preserve">
     <value>Cargando el equipo de {0}…</value>

@@ -12,13 +12,15 @@ namespace entrhopi.SigilRelicHUD
     {
         /// <summary>
         /// Right edge of weapon skill slot 5, relative to the horizontal center of the screen.
+        /// Measured at 2560x1440 with the Normal UI size (Blish HUD UI scale 0.897).
         /// </summary>
-        public const int AnchorRightFromCenter = -51;
+        public const int AnchorRightFromCenter = -85;
 
         /// <summary>
         /// Top edge of the weapon skill bar, relative to the bottom of the screen.
+        /// Measured at 2560x1440 with the Normal UI size (Blish HUD UI scale 0.897).
         /// </summary>
-        public const int AnchorTopFromBottom = -49;
+        public const int AnchorTopFromBottom = -83;
 
         /// <summary>
         /// Gap between the bottom of the overlay and the top of the weapon skill bar.

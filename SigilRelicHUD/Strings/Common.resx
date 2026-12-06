@@ -19,7 +19,7 @@
     <value>Waiting for a character to log in…</value>
   </data>
   <data name="StatusWaitingForApi" xml:space="preserve">
-    <value>Waiting for Blish HUD to provide an API subtoken with the "characters" permission. Make sure an API key with the characters permission is registered in Blish HUD.</value>
+    <value>Waiting for Blish HUD to provide an API subtoken with the "characters" and "inventories" permissions. Make sure an API key with both permissions is registered in Blish HUD.</value>
   </data>
   <data name="StatusLoading" xml:space="preserve">
     <value>Loading equipment for {0}…</value>

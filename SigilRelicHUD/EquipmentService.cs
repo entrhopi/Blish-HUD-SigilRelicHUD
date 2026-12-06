@@ -125,7 +125,9 @@ namespace entrhopi.SigilRelicHUD
 
             if (_characterName.Length == 0) return;
 
-            bool hasApiAccess = _apiManager.HasSubtoken && _apiManager.HasPermission(TokenPermission.Characters);
+            bool hasApiAccess = _apiManager.HasSubtoken
+                             && _apiManager.HasPermission(TokenPermission.Characters)
+                             && _apiManager.HasPermission(TokenPermission.Inventories);
 
             if (!hasApiAccess) {
                 if (_equipment == null && _status != EquipmentStatus.WaitingForApi) {

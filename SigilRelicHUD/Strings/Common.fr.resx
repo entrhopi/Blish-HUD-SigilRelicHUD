@@ -19,7 +19,7 @@
     <value>En attente de connexion d'un personnage…</value>
   </data>
   <data name="StatusWaitingForApi" xml:space="preserve">
-    <value>En attente d'un sous-jeton API de Blish HUD avec l'autorisation « characters ». Assurez-vous qu'une clé API disposant de l'autorisation « characters » est enregistrée dans Blish HUD.</value>
+    <value>En attente d'un sous-jeton API de Blish HUD avec les autorisations « characters » et « inventories ». Assurez-vous qu'une clé API disposant des deux autorisations est enregistrée dans Blish HUD.</value>
   </data>
   <data name="StatusLoading" xml:space="preserve">
     <value>Chargement de l'équipement de {0}…</value>
