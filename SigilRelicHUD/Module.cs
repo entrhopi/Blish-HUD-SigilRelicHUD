@@ -12,14 +12,16 @@ namespace entrhopi.SigilRelicHUD
     [Export(typeof(Blish_HUD.Modules.Module))]
     public class Module : Blish_HUD.Modules.Module
     {
-        private const string ShowOverlaySetting    = "ShowOverlay";
-        private const string ShowRelicSetting      = "ShowRelic";
-        private const string ShowWeaponSet2Setting = "ShowWeaponSet2";
-        private const string ShowAquaticSetting    = "ShowAquaticSigils";
-        private const string ShowTooltipsSetting   = "ShowTooltips";
-        private const string OffsetXSetting        = "OffsetX";
-        private const string OffsetYSetting        = "OffsetY";
-        private const string ModuleDirectory       = "sigil-relic-hud";
+        private const string ShowOverlaySetting      = "ShowOverlay";
+        private const string ShowRelicSetting        = "ShowRelic";
+        private const string ShowWeaponSet2Setting   = "ShowWeaponSet2";
+        private const string ShowAquaticSetting      = "ShowAquaticSigils";
+        private const string ShowTooltipsSetting     = "ShowTooltips";
+        private const string IconSizeSetting         = "IconSize";
+        private const string AlignmentSetting        = "Alignment";
+        private const string HorizontalOffsetSetting = "HorizontalOffset";
+        private const string VerticalOffsetSetting   = "VerticalOffset";
+        private const string ModuleDirectory         = "sigil-relic-hud";
 
         private static readonly Logger Logger = Logger.GetLogger<Module>();
 
@@ -35,6 +37,8 @@ namespace entrhopi.SigilRelicHUD
         private SettingEntry<bool> _showWeaponSet2;
         private SettingEntry<bool> _showAquatic;
         private SettingEntry<bool> _showTooltips;
+        private SettingEntry<int> _iconSize;
+        private SettingEntry<OverlayAlignment> _alignment;
         private SettingEntry<int> _offsetX;
         private SettingEntry<int> _offsetY;
 
@@ -76,20 +80,33 @@ namespace entrhopi.SigilRelicHUD
                 () => SigilRelicHUDStrings.ShowTooltipsLabel,
                 () => SigilRelicHUDStrings.ShowTooltipsDescription);
 
+            _iconSize = settings.DefineSetting(
+                IconSizeSetting,
+                OverlayAnchor.DefaultIconSize,
+                () => SigilRelicHUDStrings.IconSizeLabel,
+                () => SigilRelicHUDStrings.IconSizeDescription);
+
+            _alignment = settings.DefineSetting(
+                AlignmentSetting,
+                OverlayAlignment.Center,
+                () => SigilRelicHUDStrings.AlignmentLabel,
+                () => SigilRelicHUDStrings.AlignmentDescription);
+
             _offsetX = settings.DefineSetting(
-                OffsetXSetting,
-                0,
+                HorizontalOffsetSetting,
+                OverlayAnchor.DefaultOffsetX,
                 () => SigilRelicHUDStrings.OffsetXLabel,
                 () => SigilRelicHUDStrings.OffsetXDescription);
 
             _offsetY = settings.DefineSetting(
-                OffsetYSetting,
-                0,
+                VerticalOffsetSetting,
+                OverlayAnchor.DefaultOffsetY,
                 () => SigilRelicHUDStrings.OffsetYLabel,
                 () => SigilRelicHUDStrings.OffsetYDescription);
 
-            _offsetX.SetRange(SigilRelicHUDSettingsView.MinOffset, SigilRelicHUDSettingsView.MaxOffset);
-            _offsetY.SetRange(SigilRelicHUDSettingsView.MinOffset, SigilRelicHUDSettingsView.MaxOffset);
+            _iconSize.SetRange(OverlayAnchor.MinIconSize, OverlayAnchor.MaxIconSize);
+            _offsetX.SetRange(OverlayAnchor.MinOffsetX, OverlayAnchor.MaxOffsetX);
+            _offsetY.SetRange(OverlayAnchor.MinOffsetY, OverlayAnchor.MaxOffsetY);
         }
 
         protected override void Initialize() {
@@ -103,6 +120,8 @@ namespace entrhopi.SigilRelicHUD
                 _showWeaponSet2,
                 _showAquatic,
                 _showTooltips,
+                _iconSize,
+                _alignment,
                 _offsetX,
                 _offsetY) {
                 Parent = GameService.Graphics.SpriteScreen
@@ -132,6 +151,8 @@ namespace entrhopi.SigilRelicHUD
                 _showWeaponSet2,
                 _showAquatic,
                 _showTooltips,
+                _iconSize,
+                _alignment,
                 _offsetX,
                 _offsetY);
         }

@@ -71,8 +71,8 @@
     <Compile Include="Module.cs" />
     <Compile Include="SigilRelicHUDSettingsView.cs" />
     <Compile Include="SigilRelicHUDStrings.cs" />
+    <Compile Include="OverlayAnchor.cs" />
     <Compile Include="SigilRelicOverlay.cs" />
-    <Compile Include="SkillBarAnchor.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Strings\Common.resx" />

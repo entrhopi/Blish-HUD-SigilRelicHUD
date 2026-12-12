@@ -6,7 +6,8 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 
 - **Equipped sigils and relic next to the skill bar**: shows the sigils of weapon set 1 and weapon set 2, the aquatic weapon sigils (when any are equipped) and the relic, grouped in a single icon row. Empty slots and groups are hidden.
 - **Hover tooltips**: hovering an icon shows the item name, the weapon set and sigil slot (or relic) and the effect text from the API.
-- **Anchored positioning**: the row is anchored above the weapon skill bar and follows UI size, UI scale and resolution changes. Horizontal and vertical offset settings fine-tune its position; **Reset Offset** returns it to the default position.
+- **Anchored positioning**: offset 0 horizontally is the horizontal center of the screen and offset 0 vertically is the bottom of the screen. The icon row can be aligned left, center or right relative to the horizontal anchor. The default position is centered horizontally and 150 px above the bottom of the screen. Positions are in Blish HUD UI units, so they follow UI size, UI scale and resolution changes. **Reset Offset** returns the horizontal offset to 0 (screen center) and the vertical offset to its default (150 px above the bottom).
+- **Icon size**: a size slider scales the icons and their spacing. The current size (32 px) is the minimum; the maximum is 96 px.
 - **Visibility settings**: toggle the whole overlay, the relic, weapon set 2, aquatic sigils and tooltips independently.
 - **Automatic refresh**: equipment is loaded for the active character (from Mumble), refreshed immediately on character changes and polled every 30 seconds while in game. Item names, icons and effects are cached per language so only new item IDs are requested.
 - Localized for English, German, French and Spanish, following Blish HUD's configured language.
@@ -24,7 +25,7 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 1. Build or install `SigilRelicHUD.bhm` into Blish HUD.
 2. Make sure Blish HUD has an API key with the **characters** and **inventories** permissions registered.
 3. Enable **Sigil & Relic HUD** in the module list and approve the `characters` and `inventories` API permissions.
-4. Log in to a character; the equipped sigils and relic appear next to the skill bar. Visibility, tooltips and the X/Y offset can be changed in the module settings.
+4. Log in to a character; the equipped sigils and relic appear above the bottom center of the screen. Visibility, tooltips, icon size, alignment and the X/Y offset can be changed in the module settings.
 
 ## Building
 
