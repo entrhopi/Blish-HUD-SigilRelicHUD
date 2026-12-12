@@ -11,24 +11,22 @@ namespace entrhopi.SigilRelicHUD
 {
     /// <summary>
     /// Module settings view shown in Blish HUD's module settings panel with the overlay visibility
-    /// toggles, tooltip toggle and the X/Y offset controls.
+    /// toggles, tooltip toggle, icon size, alignment and the offset controls.
     /// </summary>
     internal sealed class SigilRelicHUDSettingsView : View
     {
-        public const int MinOffset = -400;
-        public const int MaxOffset = 400;
-
-        private const int CONTENT_PADDING    = 10;
-        private const int ROW_HEIGHT         = 32;
-        private const int CONTROL_HEIGHT     = 27;
-        private const int ROW_SPACING        = 6;
-        private const int LABEL_WIDTH        = 170;
-        private const int TEXTBOX_WIDTH      = 70;
-        private const int UNIT_WIDTH         = 22;
-        private const int SLIDER_MIN_WIDTH   = 80;
-        private const int RESET_BUTTON_WIDTH = 200;
+        private const int CONTENT_PADDING     = 10;
+        private const int ROW_HEIGHT          = 32;
+        private const int CONTROL_HEIGHT      = 27;
+        private const int ROW_SPACING         = 6;
+        private const int LABEL_WIDTH         = 170;
+        private const int TEXTBOX_WIDTH       = 70;
+        private const int UNIT_WIDTH          = 22;
+        private const int SLIDER_MIN_WIDTH    = 80;
+        private const int DROPDOWN_WIDTH      = 160;
+        private const int RESET_BUTTON_WIDTH  = 200;
         private const int RESET_BUTTON_HEIGHT = 30;
-        private const int CHECKBOX_HEIGHT    = 24;
+        private const int CHECKBOX_HEIGHT     = 24;
 
         private readonly EquipmentService _service;
         private readonly SettingEntry<bool> _showOverlay;
@@ -36,6 +34,8 @@ namespace entrhopi.SigilRelicHUD
         private readonly SettingEntry<bool> _showWeaponSet2;
         private readonly SettingEntry<bool> _showAquatic;
         private readonly SettingEntry<bool> _showTooltips;
+        private readonly SettingEntry<int> _iconSize;
+        private readonly SettingEntry<OverlayAlignment> _alignment;
         private readonly SettingEntry<int> _offsetX;
         private readonly SettingEntry<int> _offsetY;
 
@@ -49,8 +49,10 @@ namespace entrhopi.SigilRelicHUD
         private Checkbox _showWeaponSet2Checkbox;
         private Checkbox _showAquaticCheckbox;
         private Checkbox _showTooltipsCheckbox;
-        private OffsetRow _xRow;
-        private OffsetRow _yRow;
+        private SliderRow _iconSizeRow;
+        private AlignmentRow _alignmentRow;
+        private SliderRow _xRow;
+        private SliderRow _yRow;
         private StandardButton _resetButton;
 
         private bool _syncing;
@@ -64,6 +66,8 @@ namespace entrhopi.SigilRelicHUD
             SettingEntry<bool> showWeaponSet2,
             SettingEntry<bool> showAquatic,
             SettingEntry<bool> showTooltips,
+            SettingEntry<int> iconSize,
+            SettingEntry<OverlayAlignment> alignment,
             SettingEntry<int> offsetX,
             SettingEntry<int> offsetY)
         {
@@ -73,6 +77,8 @@ namespace entrhopi.SigilRelicHUD
             _showWeaponSet2 = showWeaponSet2 ?? throw new ArgumentNullException(nameof(showWeaponSet2));
             _showAquatic    = showAquatic ?? throw new ArgumentNullException(nameof(showAquatic));
             _showTooltips   = showTooltips ?? throw new ArgumentNullException(nameof(showTooltips));
+            _iconSize       = iconSize ?? throw new ArgumentNullException(nameof(iconSize));
+            _alignment      = alignment ?? throw new ArgumentNullException(nameof(alignment));
             _offsetX        = offsetX ?? throw new ArgumentNullException(nameof(offsetX));
             _offsetY        = offsetY ?? throw new ArgumentNullException(nameof(offsetY));
         }
@@ -119,8 +125,31 @@ namespace entrhopi.SigilRelicHUD
             _showAquaticCheckbox = MakeCheckbox(SigilRelicHUDStrings.ShowAquaticLabel, SigilRelicHUDStrings.ShowAquaticDescription, _showAquatic, contentWidth);
             _showTooltipsCheckbox = MakeCheckbox(SigilRelicHUDStrings.ShowTooltipsLabel, SigilRelicHUDStrings.ShowTooltipsDescription, _showTooltips, contentWidth);
 
-            _xRow = MakeOffsetRow(SigilRelicHUDStrings.OffsetXLabel, SigilRelicHUDStrings.OffsetXDescription, _offsetX, contentWidth);
-            _yRow = MakeOffsetRow(SigilRelicHUDStrings.OffsetYLabel, SigilRelicHUDStrings.OffsetYDescription, _offsetY, contentWidth);
+            _iconSizeRow = MakeSliderRow(SigilRelicHUDStrings.IconSizeLabel,
+                                         SigilRelicHUDStrings.IconSizeDescription,
+                                         _iconSize,
+                                         OverlayAnchor.MinIconSize,
+                                         OverlayAnchor.MaxIconSize,
+                                         contentWidth);
+
+            _alignmentRow = MakeAlignmentRow(SigilRelicHUDStrings.AlignmentLabel,
+                                             SigilRelicHUDStrings.AlignmentDescription,
+                                             _alignment,
+                                             contentWidth);
+
+            _xRow = MakeSliderRow(SigilRelicHUDStrings.OffsetXLabel,
+                                  SigilRelicHUDStrings.OffsetXDescription,
+                                  _offsetX,
+                                  OverlayAnchor.MinOffsetX,
+                                  OverlayAnchor.MaxOffsetX,
+                                  contentWidth);
+
+            _yRow = MakeSliderRow(SigilRelicHUDStrings.OffsetYLabel,
+                                  SigilRelicHUDStrings.OffsetYDescription,
+                                  _offsetY,
+                                  OverlayAnchor.MinOffsetY,
+                                  OverlayAnchor.MaxOffsetY,
+                                  contentWidth);
 
             _resetButton = new StandardButton {
                 Text             = SigilRelicHUDStrings.ResetOffsetButton,
@@ -132,15 +161,17 @@ namespace entrhopi.SigilRelicHUD
 
             _resetButton.Click += OnResetButtonClick;
 
-            _showOverlay.SettingChanged    += OnSettingChanged;
-            _showRelic.SettingChanged      += OnSettingChanged;
-            _showWeaponSet2.SettingChanged += OnSettingChanged;
-            _showAquatic.SettingChanged    += OnSettingChanged;
-            _showTooltips.SettingChanged   += OnSettingChanged;
-            _offsetX.SettingChanged        += OnOffsetSettingChanged;
-            _offsetY.SettingChanged        += OnOffsetSettingChanged;
+            _showOverlay.SettingChanged    += OnBoolSettingChanged;
+            _showRelic.SettingChanged      += OnBoolSettingChanged;
+            _showWeaponSet2.SettingChanged += OnBoolSettingChanged;
+            _showAquatic.SettingChanged    += OnBoolSettingChanged;
+            _showTooltips.SettingChanged   += OnBoolSettingChanged;
+            _iconSize.SettingChanged       += OnIntSettingChanged;
+            _offsetX.SettingChanged        += OnIntSettingChanged;
+            _offsetY.SettingChanged        += OnIntSettingChanged;
+            _alignment.SettingChanged      += OnAlignmentSettingChanged;
 
-            _service.Changed                   += OnServiceChanged;
+            _service.Changed                      += OnServiceChanged;
             GameService.Overlay.UserLocaleChanged += OnUserLocaleChanged;
 
             SyncControls();
@@ -163,7 +194,7 @@ namespace entrhopi.SigilRelicHUD
             return checkbox;
         }
 
-        private OffsetRow MakeOffsetRow(string label, string description, SettingEntry<int> setting, int rowWidth) {
+        private SliderRow MakeSliderRow(string label, string description, SettingEntry<int> setting, int min, int max, int rowWidth) {
             var row = new Panel {
                 Size   = new Point(rowWidth, ROW_HEIGHT),
                 Parent = _root
@@ -171,7 +202,7 @@ namespace entrhopi.SigilRelicHUD
 
             int controlTop = (ROW_HEIGHT - CONTROL_HEIGHT) / 2;
 
-            new Label {
+            var labelControl = new Label {
                 Text              = label,
                 Location          = new Point(0, controlTop),
                 Size              = new Point(LABEL_WIDTH, CONTROL_HEIGHT),
@@ -186,16 +217,17 @@ namespace entrhopi.SigilRelicHUD
             int boxLeft     = sliderLeft + sliderWidth + ROW_SPACING;
             int unitLeft    = boxLeft + TEXTBOX_WIDTH + ROW_SPACING;
 
-            var data = new OffsetRow {
-                Row      = row,
-                Setting  = setting,
-                Label    = label,
-                Description = description
+            var data = new SliderRow {
+                Row        = row,
+                Setting    = setting,
+                Min        = min,
+                Max        = max,
+                Label      = labelControl
             };
 
             data.Bar = new TrackBar {
-                MinValue         = MinOffset,
-                MaxValue         = MaxOffset,
+                MinValue         = min,
+                MaxValue         = max,
                 Location         = new Point(sliderLeft, (ROW_HEIGHT - 16) / 2),
                 Size             = new Point(sliderWidth, 16),
                 BasicTooltipText = description,
@@ -220,20 +252,63 @@ namespace entrhopi.SigilRelicHUD
             data.Bar.ValueChanged += (sender, e) => {
                 if (_syncing) return;
 
-                setting.Value = MathHelper.Clamp((int)Math.Round(e.Value), MinOffset, MaxOffset);
-                SyncOffsetRows();
+                setting.Value = MathHelper.Clamp((int)Math.Round(e.Value), min, max);
+                SyncSliderRows();
             };
 
-            EventHandler<EventArgs> commit = (sender, e) => CommitOffsetText(data);
-            data.Box.EnterPressed    += commit;
+            EventHandler<EventArgs> commit = (sender, e) => CommitSliderText(data);
+            data.Box.EnterPressed     += commit;
             data.Box.InputFocusChanged += (sender, e) => {
-                if (!e.Value) CommitOffsetText(data);
+                if (!e.Value) CommitSliderText(data);
             };
 
             return data;
         }
 
-        private void CommitOffsetText(OffsetRow row) {
+        private AlignmentRow MakeAlignmentRow(string label, string description, SettingEntry<OverlayAlignment> setting, int rowWidth) {
+            var row = new Panel {
+                Size   = new Point(rowWidth, ROW_HEIGHT),
+                Parent = _root
+            };
+
+            var labelControl = new Label {
+                Text              = label,
+                Location          = new Point(0, (ROW_HEIGHT - CONTROL_HEIGHT) / 2),
+                Size              = new Point(LABEL_WIDTH, CONTROL_HEIGHT),
+                VerticalAlignment = VerticalAlignment.Middle,
+                BasicTooltipText = description,
+                Parent            = row
+            };
+
+            var dropdown = new Dropdown {
+                Location         = new Point(LABEL_WIDTH + ROW_SPACING, 0),
+                Size             = new Point(DROPDOWN_WIDTH, ROW_HEIGHT),
+                BasicTooltipText = description,
+                Parent           = row
+            };
+
+            dropdown.Items.Add(SigilRelicHUDStrings.AlignLeft);
+            dropdown.Items.Add(SigilRelicHUDStrings.AlignCenter);
+            dropdown.Items.Add(SigilRelicHUDStrings.AlignRight);
+
+            var data = new AlignmentRow {
+                Row        = row,
+                Label      = labelControl,
+                Dropdown   = dropdown,
+                Setting    = setting
+            };
+
+            dropdown.ValueChanged += (sender, e) => {
+                if (_syncing) return;
+
+                setting.Value = ParseAlignment(dropdown.SelectedItem);
+                SyncAlignmentRow();
+            };
+
+            return data;
+        }
+
+        private void CommitSliderText(SliderRow row) {
             if (_syncing) return;
 
             int value;
@@ -242,24 +317,28 @@ namespace entrhopi.SigilRelicHUD
                 value = row.Setting.Value;
             }
 
-            value = MathHelper.Clamp(value, MinOffset, MaxOffset);
+            value = MathHelper.Clamp(value, row.Min, row.Max);
             row.Setting.Value = value;
 
             // Also snaps invalid or out-of-range text back to a valid number.
-            SyncOffsetRows();
+            SyncSliderRows();
         }
 
         private void OnResetButtonClick(object sender, MouseEventArgs e) {
-            _offsetX.Value = 0;
-            _offsetY.Value = 0;
-            SyncOffsetRows();
+            _offsetX.Value = OverlayAnchor.DefaultOffsetX;
+            _offsetY.Value = OverlayAnchor.DefaultOffsetY;
+            SyncSliderRows();
         }
 
-        private void OnSettingChanged(object sender, ValueChangedEventArgs<bool> e) {
+        private void OnBoolSettingChanged(object sender, ValueChangedEventArgs<bool> e) {
             QueueRefresh();
         }
 
-        private void OnOffsetSettingChanged(object sender, ValueChangedEventArgs<int> e) {
+        private void OnIntSettingChanged(object sender, ValueChangedEventArgs<int> e) {
+            QueueRefresh();
+        }
+
+        private void OnAlignmentSettingChanged(object sender, ValueChangedEventArgs<OverlayAlignment> e) {
             QueueRefresh();
         }
 
@@ -302,19 +381,21 @@ namespace entrhopi.SigilRelicHUD
             _statusLabel.TextColor = GetStatusColor();
             _statusLabel.Width     = contentWidth;
 
-            _showOverlayCheckbox.Text             = SigilRelicHUDStrings.ShowOverlayLabel;
-            _showOverlayCheckbox.BasicTooltipText = SigilRelicHUDStrings.ShowOverlayDescription;
-            _showRelicCheckbox.Text               = SigilRelicHUDStrings.ShowRelicLabel;
-            _showRelicCheckbox.BasicTooltipText   = SigilRelicHUDStrings.ShowRelicDescription;
+            _showOverlayCheckbox.Text                = SigilRelicHUDStrings.ShowOverlayLabel;
+            _showOverlayCheckbox.BasicTooltipText    = SigilRelicHUDStrings.ShowOverlayDescription;
+            _showRelicCheckbox.Text                  = SigilRelicHUDStrings.ShowRelicLabel;
+            _showRelicCheckbox.BasicTooltipText      = SigilRelicHUDStrings.ShowRelicDescription;
             _showWeaponSet2Checkbox.Text             = SigilRelicHUDStrings.ShowWeaponSet2Label;
             _showWeaponSet2Checkbox.BasicTooltipText = SigilRelicHUDStrings.ShowWeaponSet2Description;
-            _showAquaticCheckbox.Text             = SigilRelicHUDStrings.ShowAquaticLabel;
-            _showAquaticCheckbox.BasicTooltipText = SigilRelicHUDStrings.ShowAquaticDescription;
-            _showTooltipsCheckbox.Text             = SigilRelicHUDStrings.ShowTooltipsLabel;
-            _showTooltipsCheckbox.BasicTooltipText = SigilRelicHUDStrings.ShowTooltipsDescription;
+            _showAquaticCheckbox.Text                = SigilRelicHUDStrings.ShowAquaticLabel;
+            _showAquaticCheckbox.BasicTooltipText    = SigilRelicHUDStrings.ShowAquaticDescription;
+            _showTooltipsCheckbox.Text               = SigilRelicHUDStrings.ShowTooltipsLabel;
+            _showTooltipsCheckbox.BasicTooltipText   = SigilRelicHUDStrings.ShowTooltipsDescription;
 
-            UpdateOffsetRowTexts(_xRow, SigilRelicHUDStrings.OffsetXLabel, SigilRelicHUDStrings.OffsetXDescription);
-            UpdateOffsetRowTexts(_yRow, SigilRelicHUDStrings.OffsetYLabel, SigilRelicHUDStrings.OffsetYDescription);
+            UpdateSliderRowTexts(_iconSizeRow, SigilRelicHUDStrings.IconSizeLabel, SigilRelicHUDStrings.IconSizeDescription);
+            UpdateAlignmentRowTexts();
+            UpdateSliderRowTexts(_xRow, SigilRelicHUDStrings.OffsetXLabel, SigilRelicHUDStrings.OffsetXDescription);
+            UpdateSliderRowTexts(_yRow, SigilRelicHUDStrings.OffsetYLabel, SigilRelicHUDStrings.OffsetYDescription);
 
             _resetButton.Text             = SigilRelicHUDStrings.ResetOffsetButton;
             _resetButton.BasicTooltipText = SigilRelicHUDStrings.ResetOffsetTooltip;
@@ -322,21 +403,32 @@ namespace entrhopi.SigilRelicHUD
             SyncControls();
         }
 
-        private static void UpdateOffsetRowTexts(OffsetRow row, string label, string description) {
+        private static void UpdateSliderRowTexts(SliderRow row, string label, string description) {
             if (row == null) return;
 
-            row.Label             = label;
-            row.Description       = description;
-            row.Bar.BasicTooltipText = description;
-            row.Box.BasicTooltipText = description;
+            row.Label.Text             = label;
+            row.Label.BasicTooltipText = description;
+            row.Bar.BasicTooltipText   = description;
+            row.Box.BasicTooltipText   = description;
+        }
 
-            foreach (Control child in row.Row.Children) {
-                var labelControl = child as Label;
+        private void UpdateAlignmentRowTexts() {
+            if (_alignmentRow == null) return;
 
-                if (labelControl != null && labelControl.Text != "px") {
-                    labelControl.Text             = label;
-                    labelControl.BasicTooltipText = description;
-                }
+            _alignmentRow.Label.Text             = SigilRelicHUDStrings.AlignmentLabel;
+            _alignmentRow.Label.BasicTooltipText = SigilRelicHUDStrings.AlignmentDescription;
+            _alignmentRow.Dropdown.BasicTooltipText = SigilRelicHUDStrings.AlignmentDescription;
+
+            _syncing = true;
+
+            try {
+                _alignmentRow.Dropdown.Items.Clear();
+                _alignmentRow.Dropdown.Items.Add(SigilRelicHUDStrings.AlignLeft);
+                _alignmentRow.Dropdown.Items.Add(SigilRelicHUDStrings.AlignCenter);
+                _alignmentRow.Dropdown.Items.Add(SigilRelicHUDStrings.AlignRight);
+                _alignmentRow.Dropdown.SelectedItem = GetAlignmentLabel(_alignment.Value);
+            } finally {
+                _syncing = false;
             }
         }
 
@@ -352,32 +444,63 @@ namespace entrhopi.SigilRelicHUD
                 _showAquaticCheckbox.Checked    = _showAquatic.Value;
                 _showTooltipsCheckbox.Checked   = _showTooltips.Value;
 
-                SyncOffsetRows();
+                SyncSliderRow(_iconSizeRow);
+                SyncSliderRow(_xRow);
+                SyncSliderRow(_yRow);
+                SyncAlignmentRow();
             } finally {
                 _syncing = false;
             }
         }
 
-        private void SyncOffsetRows() {
+        private void SyncSliderRows() {
             _syncing = true;
 
             try {
-                SyncOffsetRow(_xRow);
-                SyncOffsetRow(_yRow);
+                SyncSliderRow(_iconSizeRow);
+                SyncSliderRow(_xRow);
+                SyncSliderRow(_yRow);
             } finally {
                 _syncing = false;
             }
         }
 
-        private static void SyncOffsetRow(OffsetRow row) {
+        private static void SyncSliderRow(SliderRow row) {
             if (row == null) return;
 
-            int value = MathHelper.Clamp(row.Setting.Value, MinOffset, MaxOffset);
+            int value = MathHelper.Clamp(row.Setting.Value, row.Min, row.Max);
 
-            row.Bar.MinValue = MinOffset;
-            row.Bar.MaxValue = MaxOffset;
+            row.Bar.MinValue = row.Min;
+            row.Bar.MaxValue = row.Max;
             row.Bar.Value    = value;
             row.Box.Text     = value.ToString(CultureInfo.InvariantCulture);
+        }
+
+        private void SyncAlignmentRow() {
+            if (_alignmentRow == null) return;
+
+            bool wasSyncing = _syncing;
+            _syncing = true;
+
+            try {
+                _alignmentRow.Dropdown.SelectedItem = GetAlignmentLabel(_alignment.Value);
+            } finally {
+                _syncing = wasSyncing;
+            }
+        }
+
+        private static string GetAlignmentLabel(OverlayAlignment alignment) {
+            switch (alignment) {
+                case OverlayAlignment.Left: return SigilRelicHUDStrings.AlignLeft;
+                case OverlayAlignment.Right: return SigilRelicHUDStrings.AlignRight;
+                default: return SigilRelicHUDStrings.AlignCenter;
+            }
+        }
+
+        private static OverlayAlignment ParseAlignment(string label) {
+            if (label == SigilRelicHUDStrings.AlignLeft) return OverlayAlignment.Left;
+            if (label == SigilRelicHUDStrings.AlignRight) return OverlayAlignment.Right;
+            return OverlayAlignment.Center;
         }
 
         private string BuildStatusText() {
@@ -416,15 +539,17 @@ namespace entrhopi.SigilRelicHUD
         protected override void Unload() {
             _unloaded = true;
 
-            _showOverlay.SettingChanged    -= OnSettingChanged;
-            _showRelic.SettingChanged      -= OnSettingChanged;
-            _showWeaponSet2.SettingChanged -= OnSettingChanged;
-            _showAquatic.SettingChanged    -= OnSettingChanged;
-            _showTooltips.SettingChanged   -= OnSettingChanged;
-            _offsetX.SettingChanged        -= OnOffsetSettingChanged;
-            _offsetY.SettingChanged        -= OnOffsetSettingChanged;
+            _showOverlay.SettingChanged    -= OnBoolSettingChanged;
+            _showRelic.SettingChanged      -= OnBoolSettingChanged;
+            _showWeaponSet2.SettingChanged -= OnBoolSettingChanged;
+            _showAquatic.SettingChanged    -= OnBoolSettingChanged;
+            _showTooltips.SettingChanged   -= OnBoolSettingChanged;
+            _iconSize.SettingChanged       -= OnIntSettingChanged;
+            _offsetX.SettingChanged        -= OnIntSettingChanged;
+            _offsetY.SettingChanged        -= OnIntSettingChanged;
+            _alignment.SettingChanged      -= OnAlignmentSettingChanged;
 
-            _service.Changed                   -= OnServiceChanged;
+            _service.Changed                      -= OnServiceChanged;
             GameService.Overlay.UserLocaleChanged -= OnUserLocaleChanged;
 
             if (_resetButton != null) {
@@ -442,20 +567,31 @@ namespace entrhopi.SigilRelicHUD
             _showWeaponSet2Checkbox = null;
             _showAquaticCheckbox = null;
             _showTooltipsCheckbox = null;
+            _iconSizeRow = null;
+            _alignmentRow = null;
             _xRow = null;
             _yRow = null;
 
             base.Unload();
         }
 
-        private sealed class OffsetRow
+        private sealed class SliderRow
         {
             public Panel Row;
             public TrackBar Bar;
             public TextBox Box;
+            public Label Label;
             public SettingEntry<int> Setting;
-            public string Label;
-            public string Description;
+            public int Min;
+            public int Max;
+        }
+
+        private sealed class AlignmentRow
+        {
+            public Panel Row;
+            public Label Label;
+            public Dropdown Dropdown;
+            public SettingEntry<OverlayAlignment> Setting;
         }
     }
 }

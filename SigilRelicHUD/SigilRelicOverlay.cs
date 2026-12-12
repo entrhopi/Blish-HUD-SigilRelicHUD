@@ -14,10 +14,10 @@ namespace entrhopi.SigilRelicHUD
     /// </summary>
     internal sealed class SigilRelicOverlay : Control
     {
-        private const int IconSize      = 32;
-        private const int IconSpacing   = 3;
-        private const int GroupSpacing  = 12;
-        private const int BorderSize    = 1;
+        private const int BorderSize        = 1;
+        private const int BaseIconSize      = 32;
+        private const int BaseIconSpacing   = 3;
+        private const int BaseGroupSpacing  = 12;
 
         private static readonly Logger Logger = Logger.GetLogger<SigilRelicOverlay>();
 
@@ -27,6 +27,8 @@ namespace entrhopi.SigilRelicHUD
         private readonly SettingEntry<bool> _showWeaponSet2;
         private readonly SettingEntry<bool> _showAquatic;
         private readonly SettingEntry<bool> _showTooltips;
+        private readonly SettingEntry<int> _iconSize;
+        private readonly SettingEntry<OverlayAlignment> _alignment;
         private readonly SettingEntry<int> _offsetX;
         private readonly SettingEntry<int> _offsetY;
 
@@ -37,6 +39,7 @@ namespace entrhopi.SigilRelicHUD
         private bool _layoutShowRelic;
         private bool _layoutShowWeaponSet2;
         private bool _layoutShowAquatic;
+        private int _layoutIconSize;
         private int _hoveredIconIndex = -1;
         private bool _disposed;
 
@@ -47,17 +50,21 @@ namespace entrhopi.SigilRelicHUD
             SettingEntry<bool> showWeaponSet2,
             SettingEntry<bool> showAquatic,
             SettingEntry<bool> showTooltips,
+            SettingEntry<int> iconSize,
+            SettingEntry<OverlayAlignment> alignment,
             SettingEntry<int> offsetX,
             SettingEntry<int> offsetY)
         {
-            _service          = service ?? throw new ArgumentNullException(nameof(service));
-            _showOverlay      = showOverlay ?? throw new ArgumentNullException(nameof(showOverlay));
-            _showRelic        = showRelic ?? throw new ArgumentNullException(nameof(showRelic));
-            _showWeaponSet2   = showWeaponSet2 ?? throw new ArgumentNullException(nameof(showWeaponSet2));
-            _showAquatic      = showAquatic ?? throw new ArgumentNullException(nameof(showAquatic));
-            _showTooltips     = showTooltips ?? throw new ArgumentNullException(nameof(showTooltips));
-            _offsetX          = offsetX ?? throw new ArgumentNullException(nameof(offsetX));
-            _offsetY          = offsetY ?? throw new ArgumentNullException(nameof(offsetY));
+            _service        = service ?? throw new ArgumentNullException(nameof(service));
+            _showOverlay    = showOverlay ?? throw new ArgumentNullException(nameof(showOverlay));
+            _showRelic      = showRelic ?? throw new ArgumentNullException(nameof(showRelic));
+            _showWeaponSet2 = showWeaponSet2 ?? throw new ArgumentNullException(nameof(showWeaponSet2));
+            _showAquatic    = showAquatic ?? throw new ArgumentNullException(nameof(showAquatic));
+            _showTooltips   = showTooltips ?? throw new ArgumentNullException(nameof(showTooltips));
+            _iconSize       = iconSize ?? throw new ArgumentNullException(nameof(iconSize));
+            _alignment      = alignment ?? throw new ArgumentNullException(nameof(alignment));
+            _offsetX        = offsetX ?? throw new ArgumentNullException(nameof(offsetX));
+            _offsetY        = offsetY ?? throw new ArgumentNullException(nameof(offsetY));
 
             this.Visible = false;
         }
@@ -86,7 +93,12 @@ namespace entrhopi.SigilRelicHUD
                 return;
             }
 
-            Point location = SkillBarAnchor.GetLocation(GameService.Graphics.SpriteScreen.Size, this.Size, _offsetX.Value, _offsetY.Value);
+            Point location = OverlayAnchor.GetLocation(
+                GameService.Graphics.SpriteScreen.Size,
+                this.Size,
+                _alignment.Value,
+                _offsetX.Value,
+                _offsetY.Value);
 
             if (this.Location != location) {
                 this.Location = location;
@@ -126,11 +138,13 @@ namespace entrhopi.SigilRelicHUD
 
         private void RebuildLayoutIfNeeded() {
             CharacterEquipment equipment = _service.Equipment;
+            int iconSize = MathHelper.Clamp(_iconSize.Value, OverlayAnchor.MinIconSize, OverlayAnchor.MaxIconSize);
 
             if (ReferenceEquals(equipment, _layoutEquipment)
              && _layoutShowRelic == _showRelic.Value
              && _layoutShowWeaponSet2 == _showWeaponSet2.Value
-             && _layoutShowAquatic == _showAquatic.Value) {
+             && _layoutShowAquatic == _showAquatic.Value
+             && _layoutIconSize == iconSize) {
                 return;
             }
 
@@ -138,6 +152,7 @@ namespace entrhopi.SigilRelicHUD
             _layoutShowRelic      = _showRelic.Value;
             _layoutShowWeaponSet2 = _showWeaponSet2.Value;
             _layoutShowAquatic    = _showAquatic.Value;
+            _layoutIconSize       = iconSize;
 
             _icons.Clear();
 
@@ -157,22 +172,25 @@ namespace entrhopi.SigilRelicHUD
                 }
             }
 
+            int iconSpacing  = Math.Max(2, (int)Math.Round(iconSize * (double)BaseIconSpacing / BaseIconSize));
+            int groupSpacing = Math.Max(8, (int)Math.Round(iconSize * (double)BaseGroupSpacing / BaseIconSize));
+
             int x = BorderSize;
             EquipmentGroupKind? previousGroup = null;
 
             foreach (OverlayIcon icon in _icons) {
                 if (previousGroup.HasValue) {
-                    x += previousGroup.Value == icon.Group ? IconSpacing : GroupSpacing;
+                    x += previousGroup.Value == icon.Group ? iconSpacing : groupSpacing;
                 }
 
-                icon.Bounds = new Rectangle(x, BorderSize, IconSize, IconSize);
-                x += IconSize;
+                icon.Bounds = new Rectangle(x, BorderSize, iconSize, iconSize);
+                x += iconSize;
                 previousGroup = icon.Group;
             }
 
             this.Size = _icons.Count == 0
                             ? Point.Zero
-                            : new Point(x + BorderSize, IconSize + (BorderSize * 2));
+                            : new Point(x + BorderSize, iconSize + (BorderSize * 2));
 
             // Retry textures that could not be resolved during the previous layout.
             List<string> missingTextures = null;
@@ -269,9 +287,9 @@ namespace entrhopi.SigilRelicHUD
         }
 
         protected override void Paint(SpriteBatch spriteBatch, Rectangle bounds) {
-            Color hoverBorder = new Color(235, 235, 235, 255);
+            Color hoverBorder  = new Color(235, 235, 235, 255);
             Color normalBorder = new Color(16, 16, 16, 235);
-            Color background = new Color(26, 28, 32, 225);
+            Color background   = new Color(26, 28, 32, 225);
 
             for (int i = 0; i < _icons.Count; i++) {
                 OverlayIcon icon = _icons[i];

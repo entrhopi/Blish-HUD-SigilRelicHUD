@@ -60,23 +60,44 @@
   <data name="ShowTooltipsDescription" xml:space="preserve">
     <value>Show the item name and effect when hovering an icon.</value>
   </data>
+  <data name="IconSizeLabel" xml:space="preserve">
+    <value>Icon size</value>
+  </data>
+  <data name="IconSizeDescription" xml:space="preserve">
+    <value>Size of the sigil and relic icons in pixels. The current size is the minimum; higher values scale the icons and their spacing.</value>
+  </data>
+  <data name="AlignmentLabel" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="AlignmentDescription" xml:space="preserve">
+    <value>How the icon row is aligned relative to the horizontal anchor (screen center plus horizontal offset).</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Right</value>
+  </data>
   <data name="OffsetXLabel" xml:space="preserve">
     <value>Horizontal offset</value>
   </data>
   <data name="OffsetXDescription" xml:space="preserve">
-    <value>Moves the overlay left or right from its default position next to the skill bar.</value>
+    <value>Moves the horizontal anchor from the center of the screen. 0 is dead center; negative values move left, positive values move right.</value>
   </data>
   <data name="OffsetYLabel" xml:space="preserve">
     <value>Vertical offset</value>
   </data>
   <data name="OffsetYDescription" xml:space="preserve">
-    <value>Moves the overlay up or down from its default position next to the skill bar.</value>
+    <value>Moves the overlay up from the bottom of the screen. 0 is the bottom of the screen; higher values move it up.</value>
   </data>
   <data name="ResetOffsetButton" xml:space="preserve">
     <value>Reset Offset</value>
   </data>
   <data name="ResetOffsetTooltip" xml:space="preserve">
-    <value>Returns the overlay to its default position next to the skill bar.</value>
+    <value>Resets the horizontal offset to 0 (screen center) and the vertical offset to its default (150 px above the bottom of the screen).</value>
   </data>
   <data name="GroupWeaponSet1" xml:space="preserve">
     <value>Weapon Set 1</value>

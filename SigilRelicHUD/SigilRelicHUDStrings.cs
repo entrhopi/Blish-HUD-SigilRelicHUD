@@ -49,6 +49,14 @@ namespace entrhopi.SigilRelicHUD
         public static string ShowTooltipsLabel => Get(nameof(ShowTooltipsLabel));
         public static string ShowTooltipsDescription => Get(nameof(ShowTooltipsDescription));
 
+        public static string IconSizeLabel => Get(nameof(IconSizeLabel));
+        public static string IconSizeDescription => Get(nameof(IconSizeDescription));
+        public static string AlignmentLabel => Get(nameof(AlignmentLabel));
+        public static string AlignmentDescription => Get(nameof(AlignmentDescription));
+        public static string AlignLeft => Get(nameof(AlignLeft));
+        public static string AlignCenter => Get(nameof(AlignCenter));
+        public static string AlignRight => Get(nameof(AlignRight));
+
         public static string OffsetXLabel => Get(nameof(OffsetXLabel));
         public static string OffsetXDescription => Get(nameof(OffsetXDescription));
         public static string OffsetYLabel => Get(nameof(OffsetYLabel));

@@ -60,23 +60,44 @@
   <data name="ShowTooltipsDescription" xml:space="preserve">
     <value>Zeigt Namen und Effekt des Gegenstands beim Überfahren eines Symbols.</value>
   </data>
+  <data name="IconSizeLabel" xml:space="preserve">
+    <value>Symbolgröße</value>
+  </data>
+  <data name="IconSizeDescription" xml:space="preserve">
+    <value>Größe der Sigil- und Relikt-Symbole in Pixeln. Die aktuelle Größe ist das Minimum; höhere Werte vergrößern Symbole und Abstände.</value>
+  </data>
+  <data name="AlignmentLabel" xml:space="preserve">
+    <value>Ausrichtung</value>
+  </data>
+  <data name="AlignmentDescription" xml:space="preserve">
+    <value>Richtet die Symbolreihe relativ zum horizontalen Anker aus (Bildschirmmitte plus horizontaler Versatz).</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Zentriert</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Rechts</value>
+  </data>
   <data name="OffsetXLabel" xml:space="preserve">
     <value>Horizontaler Versatz</value>
   </data>
   <data name="OffsetXDescription" xml:space="preserve">
-    <value>Verschiebt das Overlay von der Standardposition neben der Skillleiste nach links oder rechts.</value>
+    <value>Verschiebt den horizontalen Anker von der Bildschirmmitte. 0 ist exakt mittig; negative Werte verschieben nach links, positive nach rechts.</value>
   </data>
   <data name="OffsetYLabel" xml:space="preserve">
     <value>Vertikaler Versatz</value>
   </data>
   <data name="OffsetYDescription" xml:space="preserve">
-    <value>Verschiebt das Overlay von der Standardposition neben der Skillleiste nach oben oder unten.</value>
+    <value>Verschiebt das Overlay vom unteren Bildschirmrand nach oben. 0 ist der untere Bildschirmrand; höhere Werte verschieben es nach oben.</value>
   </data>
   <data name="ResetOffsetButton" xml:space="preserve">
     <value>Versatz zurücksetzen</value>
   </data>
   <data name="ResetOffsetTooltip" xml:space="preserve">
-    <value>Setzt das Overlay auf die Standardposition neben der Skillleiste zurück.</value>
+    <value>Setzt den horizontalen Versatz auf 0 (Bildschirmmitte) und den vertikalen Versatz auf den Standardwert (150 px über dem unteren Bildschirmrand) zurück.</value>
   </data>
   <data name="GroupWeaponSet1" xml:space="preserve">
     <value>Waffenset 1</value>

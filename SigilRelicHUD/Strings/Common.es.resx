@@ -60,23 +60,44 @@
   <data name="ShowTooltipsDescription" xml:space="preserve">
     <value>Muestra el nombre y el efecto del objeto al pasar el cursor sobre un icono.</value>
   </data>
+  <data name="IconSizeLabel" xml:space="preserve">
+    <value>Tamaño de los iconos</value>
+  </data>
+  <data name="IconSizeDescription" xml:space="preserve">
+    <value>Tamaño de los iconos de sigilo y reliquia en píxeles. El tamaño actual es el mínimo; los valores mayores amplían los iconos y su espaciado.</value>
+  </data>
+  <data name="AlignmentLabel" xml:space="preserve">
+    <value>Alineación</value>
+  </data>
+  <data name="AlignmentDescription" xml:space="preserve">
+    <value>Determina cómo se alinea la fila de iconos respecto al ancla horizontal (centro de la pantalla más el desplazamiento horizontal).</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Izquierda</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Derecha</value>
+  </data>
   <data name="OffsetXLabel" xml:space="preserve">
     <value>Desplazamiento horizontal</value>
   </data>
   <data name="OffsetXDescription" xml:space="preserve">
-    <value>Mueve la superposición hacia la izquierda o la derecha desde su posición predeterminada junto a la barra de habilidades.</value>
+    <value>Mueve el ancla horizontal desde el centro de la pantalla. 0 es el centro exacto; los valores negativos mueven hacia la izquierda y los positivos hacia la derecha.</value>
   </data>
   <data name="OffsetYLabel" xml:space="preserve">
     <value>Desplazamiento vertical</value>
   </data>
   <data name="OffsetYDescription" xml:space="preserve">
-    <value>Mueve la superposición hacia arriba o hacia abajo desde su posición predeterminada junto a la barra de habilidades.</value>
+    <value>Mueve la superposición hacia arriba desde el borde inferior de la pantalla. 0 es el borde inferior; los valores mayores la mueven hacia arriba.</value>
   </data>
   <data name="ResetOffsetButton" xml:space="preserve">
     <value>Restablecer desplazamiento</value>
   </data>
   <data name="ResetOffsetTooltip" xml:space="preserve">
-    <value>Devuelve la superposición a su posición predeterminada junto a la barra de habilidades.</value>
+    <value>Restablece el desplazamiento horizontal a 0 (centro de la pantalla) y el desplazamiento vertical a su valor predeterminado (150 px por encima del borde inferior de la pantalla).</value>
   </data>
   <data name="GroupWeaponSet1" xml:space="preserve">
     <value>Conjunto de armas 1</value>

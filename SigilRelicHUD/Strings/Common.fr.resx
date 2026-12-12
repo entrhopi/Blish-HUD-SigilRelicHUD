@@ -60,23 +60,44 @@
   <data name="ShowTooltipsDescription" xml:space="preserve">
     <value>Affiche le nom et l'effet de l'objet au survol d'une icône.</value>
   </data>
+  <data name="IconSizeLabel" xml:space="preserve">
+    <value>Taille des icônes</value>
+  </data>
+  <data name="IconSizeDescription" xml:space="preserve">
+    <value>Taille des icônes de sigille et de relique en pixels. La taille actuelle est le minimum ; des valeurs plus élevées agrandissent les icônes et leurs espacements.</value>
+  </data>
+  <data name="AlignmentLabel" xml:space="preserve">
+    <value>Alignement</value>
+  </data>
+  <data name="AlignmentDescription" xml:space="preserve">
+    <value>Détermine l'alignement de la rangée d'icônes par rapport à l'ancre horizontale (centre de l'écran plus le décalage horizontal).</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Gauche</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Centré</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Droite</value>
+  </data>
   <data name="OffsetXLabel" xml:space="preserve">
     <value>Décalage horizontal</value>
   </data>
   <data name="OffsetXDescription" xml:space="preserve">
-    <value>Déplace la superposition vers la gauche ou la droite par rapport à sa position par défaut à côté de la barre de compétences.</value>
+    <value>Déplace l'ancre horizontale depuis le centre de l'écran. 0 correspond au centre exact ; les valeurs négatives déplacent vers la gauche, les positives vers la droite.</value>
   </data>
   <data name="OffsetYLabel" xml:space="preserve">
     <value>Décalage vertical</value>
   </data>
   <data name="OffsetYDescription" xml:space="preserve">
-    <value>Déplace la superposition vers le haut ou le bas par rapport à sa position par défaut à côté de la barre de compétences.</value>
+    <value>Déplace la superposition vers le haut depuis le bas de l'écran. 0 correspond au bas de l'écran ; des valeurs plus élevées la déplacent vers le haut.</value>
   </data>
   <data name="ResetOffsetButton" xml:space="preserve">
     <value>Réinitialiser le décalage</value>
   </data>
   <data name="ResetOffsetTooltip" xml:space="preserve">
-    <value>Replace la superposition à sa position par défaut à côté de la barre de compétences.</value>
+    <value>Rétablit le décalage horizontal à 0 (centre de l'écran) et le décalage vertical à sa valeur par défaut (150 px au-dessus du bas de l'écran).</value>
   </data>
   <data name="GroupWeaponSet1" xml:space="preserve">
     <value>Set d'armes 1</value>
