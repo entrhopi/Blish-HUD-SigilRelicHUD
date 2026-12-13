@@ -17,7 +17,7 @@ namespace entrhopi.SigilRelicHUD
         private const string ShowWeaponSet2Setting   = "ShowWeaponSet2";
         private const string ShowAquaticSetting      = "ShowAquaticSigils";
         private const string ShowTooltipsSetting     = "ShowTooltips";
-        private const string IconSizeSetting         = "IconSize";
+        private const string IconSizePresetSetting   = "IconSizePreset";
         private const string AlignmentSetting        = "Alignment";
         private const string HorizontalOffsetSetting = "HorizontalOffset";
         private const string VerticalOffsetSetting   = "VerticalOffset";
@@ -37,7 +37,7 @@ namespace entrhopi.SigilRelicHUD
         private SettingEntry<bool> _showWeaponSet2;
         private SettingEntry<bool> _showAquatic;
         private SettingEntry<bool> _showTooltips;
-        private SettingEntry<int> _iconSize;
+        private SettingEntry<OverlayIconSize> _iconSize;
         private SettingEntry<OverlayAlignment> _alignment;
         private SettingEntry<int> _offsetX;
         private SettingEntry<int> _offsetY;
@@ -81,8 +81,8 @@ namespace entrhopi.SigilRelicHUD
                 () => SigilRelicHUDStrings.ShowTooltipsDescription);
 
             _iconSize = settings.DefineSetting(
-                IconSizeSetting,
-                OverlayAnchor.DefaultIconSize,
+                IconSizePresetSetting,
+                OverlayIconSize.Medium,
                 () => SigilRelicHUDStrings.IconSizeLabel,
                 () => SigilRelicHUDStrings.IconSizeDescription);
 
@@ -104,7 +104,6 @@ namespace entrhopi.SigilRelicHUD
                 () => SigilRelicHUDStrings.OffsetYLabel,
                 () => SigilRelicHUDStrings.OffsetYDescription);
 
-            _iconSize.SetRange(OverlayAnchor.MinIconSize, OverlayAnchor.MaxIconSize);
             _offsetX.SetRange(OverlayAnchor.MinOffsetX, OverlayAnchor.MaxOffsetX);
             _offsetY.SetRange(OverlayAnchor.MinOffsetY, OverlayAnchor.MaxOffsetY);
         }

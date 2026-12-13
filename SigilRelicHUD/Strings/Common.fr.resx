@@ -64,7 +64,16 @@
     <value>Taille des icônes</value>
   </data>
   <data name="IconSizeDescription" xml:space="preserve">
-    <value>Taille des icônes de sigille et de relique en pixels. La taille actuelle est le minimum ; des valeurs plus élevées agrandissent les icônes et leurs espacements.</value>
+    <value>Taille des icônes de sigille et de relique.</value>
+  </data>
+  <data name="SizeSmall" xml:space="preserve">
+    <value>Petit (23 px)</value>
+  </data>
+  <data name="SizeMedium" xml:space="preserve">
+    <value>Moyen (48 px)</value>
+  </data>
+  <data name="SizeLarge" xml:space="preserve">
+    <value>Grand (64 px)</value>
   </data>
   <data name="AlignmentLabel" xml:space="preserve">
     <value>Alignement</value>

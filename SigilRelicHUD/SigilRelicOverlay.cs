@@ -27,7 +27,7 @@ namespace entrhopi.SigilRelicHUD
         private readonly SettingEntry<bool> _showWeaponSet2;
         private readonly SettingEntry<bool> _showAquatic;
         private readonly SettingEntry<bool> _showTooltips;
-        private readonly SettingEntry<int> _iconSize;
+        private readonly SettingEntry<OverlayIconSize> _iconSize;
         private readonly SettingEntry<OverlayAlignment> _alignment;
         private readonly SettingEntry<int> _offsetX;
         private readonly SettingEntry<int> _offsetY;
@@ -50,7 +50,7 @@ namespace entrhopi.SigilRelicHUD
             SettingEntry<bool> showWeaponSet2,
             SettingEntry<bool> showAquatic,
             SettingEntry<bool> showTooltips,
-            SettingEntry<int> iconSize,
+            SettingEntry<OverlayIconSize> iconSize,
             SettingEntry<OverlayAlignment> alignment,
             SettingEntry<int> offsetX,
             SettingEntry<int> offsetY)
@@ -138,7 +138,7 @@ namespace entrhopi.SigilRelicHUD
 
         private void RebuildLayoutIfNeeded() {
             CharacterEquipment equipment = _service.Equipment;
-            int iconSize = MathHelper.Clamp(_iconSize.Value, OverlayAnchor.MinIconSize, OverlayAnchor.MaxIconSize);
+            int iconSize = OverlayAnchor.GetIconSize(_iconSize.Value);
 
             if (ReferenceEquals(equipment, _layoutEquipment)
              && _layoutShowRelic == _showRelic.Value

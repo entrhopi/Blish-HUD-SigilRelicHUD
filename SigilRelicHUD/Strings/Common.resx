@@ -64,7 +64,16 @@
     <value>Icon size</value>
   </data>
   <data name="IconSizeDescription" xml:space="preserve">
-    <value>Size of the sigil and relic icons in pixels. The current size is the minimum; higher values scale the icons and their spacing.</value>
+    <value>Size of the sigil and relic icons.</value>
+  </data>
+  <data name="SizeSmall" xml:space="preserve">
+    <value>Small (23 px)</value>
+  </data>
+  <data name="SizeMedium" xml:space="preserve">
+    <value>Medium (48 px)</value>
+  </data>
+  <data name="SizeLarge" xml:space="preserve">
+    <value>Large (64 px)</value>
   </data>
   <data name="AlignmentLabel" xml:space="preserve">
     <value>Alignment</value>

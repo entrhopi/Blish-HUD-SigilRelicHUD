@@ -64,7 +64,16 @@
     <value>Symbolgröße</value>
   </data>
   <data name="IconSizeDescription" xml:space="preserve">
-    <value>Größe der Sigil- und Relikt-Symbole in Pixeln. Die aktuelle Größe ist das Minimum; höhere Werte vergrößern Symbole und Abstände.</value>
+    <value>Größe der Sigil- und Relikt-Symbole.</value>
+  </data>
+  <data name="SizeSmall" xml:space="preserve">
+    <value>Klein (23 px)</value>
+  </data>
+  <data name="SizeMedium" xml:space="preserve">
+    <value>Mittel (48 px)</value>
+  </data>
+  <data name="SizeLarge" xml:space="preserve">
+    <value>Groß (64 px)</value>
   </data>
   <data name="AlignmentLabel" xml:space="preserve">
     <value>Ausrichtung</value>

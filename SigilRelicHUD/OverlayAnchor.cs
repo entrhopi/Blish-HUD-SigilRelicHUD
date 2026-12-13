@@ -9,6 +9,13 @@ namespace entrhopi.SigilRelicHUD
         Right
     }
 
+    public enum OverlayIconSize
+    {
+        Small,
+        Medium,
+        Large
+    }
+
     /// <summary>
     /// Computes the overlay position from a screen anchor: horizontal center of the screen plus
     /// the horizontal offset, and the bottom of the screen minus the vertical offset. The
@@ -20,14 +27,22 @@ namespace entrhopi.SigilRelicHUD
         public const int DefaultOffsetX = 0;
         public const int DefaultOffsetY = 150;
 
-        public const int DefaultIconSize = 32;
-        public const int MinIconSize     = 32;
-        public const int MaxIconSize     = 96;
+        public const int SmallIconSize  = 23;
+        public const int MediumIconSize = 48;
+        public const int LargeIconSize  = 64;
 
         public const int MinOffsetX = -2500;
         public const int MaxOffsetX = 2500;
         public const int MinOffsetY = 0;
         public const int MaxOffsetY = 2500;
+
+        public static int GetIconSize(OverlayIconSize size) {
+            switch (size) {
+                case OverlayIconSize.Small:  return SmallIconSize;
+                case OverlayIconSize.Large:  return LargeIconSize;
+                default:                     return MediumIconSize;
+            }
+        }
 
         public static Point GetLocation(Point screenSize, Point overlaySize, OverlayAlignment alignment, int offsetX, int offsetY) {
             int anchorX      = (screenSize.X / 2) + offsetX;
