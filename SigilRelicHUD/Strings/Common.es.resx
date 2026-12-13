@@ -64,7 +64,16 @@
     <value>Tamaño de los iconos</value>
   </data>
   <data name="IconSizeDescription" xml:space="preserve">
-    <value>Tamaño de los iconos de sigilo y reliquia en píxeles. El tamaño actual es el mínimo; los valores mayores amplían los iconos y su espaciado.</value>
+    <value>Tamaño de los iconos de sigilo y reliquia.</value>
+  </data>
+  <data name="SizeSmall" xml:space="preserve">
+    <value>Pequeño (23 px)</value>
+  </data>
+  <data name="SizeMedium" xml:space="preserve">
+    <value>Mediano (48 px)</value>
+  </data>
+  <data name="SizeLarge" xml:space="preserve">
+    <value>Grande (64 px)</value>
   </data>
   <data name="AlignmentLabel" xml:space="preserve">
     <value>Alineación</value>

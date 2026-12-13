@@ -51,6 +51,10 @@ namespace entrhopi.SigilRelicHUD
 
         public static string IconSizeLabel => Get(nameof(IconSizeLabel));
         public static string IconSizeDescription => Get(nameof(IconSizeDescription));
+        public static string SizeSmall => Get(nameof(SizeSmall));
+        public static string SizeMedium => Get(nameof(SizeMedium));
+        public static string SizeLarge => Get(nameof(SizeLarge));
+
         public static string AlignmentLabel => Get(nameof(AlignmentLabel));
         public static string AlignmentDescription => Get(nameof(AlignmentDescription));
         public static string AlignLeft => Get(nameof(AlignLeft));
