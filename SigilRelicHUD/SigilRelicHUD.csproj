@@ -68,6 +68,7 @@
     <Compile Include="EquipmentModels.cs" />
     <Compile Include="EquipmentService.cs" />
     <Compile Include="ItemCache.cs" />
+    <Compile Include="LegendaryItemMap.cs" />
     <Compile Include="Module.cs" />
     <Compile Include="SigilRelicHUDSettingsView.cs" />
     <Compile Include="SigilRelicHUDStrings.cs" />
@@ -79,6 +80,7 @@
     <EmbeddedResource Include="Strings\Common.de.resx" />
     <EmbeddedResource Include="Strings\Common.fr.resx" />
     <EmbeddedResource Include="Strings\Common.es.resx" />
+    <EmbeddedResource Include="LegendaryItemMap.json" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="AsyncClipboardService, Version=1.7.1.0, Culture=neutral, processorArchitecture=MSIL">

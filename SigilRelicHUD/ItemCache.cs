@@ -14,7 +14,7 @@ namespace entrhopi.SigilRelicHUD
     {
         private static readonly Logger Logger = Logger.GetLogger<ItemCache>();
 
-        private const string CacheFileName = "item-cache.json";
+        private const string CacheFileName = "item-cache-v2.json";
 
         private readonly string _cacheFilePath;
         private readonly object _sync = new object();
