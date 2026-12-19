@@ -17,7 +17,7 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 - Uses Blish HUD's `Gw2ApiManager` subtoken with the `characters` and `inventories` API permissions (the GW2 API requires one of `builds`/`inventories` in addition to `characters` for the equipment endpoint) to call `/v2/characters/:id/equipment` and reads the active equipment tab (legendary armory entries from inactive tabs are ignored).
 - Weapon sigils come from the `upgrades` array of the weapon slots (`WeaponA1`/`WeaponA2`, `WeaponB1`/`WeaponB2`, `WeaponAquaticA`/`WeaponAquaticB`); the relic comes from the `Relic` slot.
 - Item names, icons and effect texts are resolved from `/v2/items`. Sigil effects are read from the upgrade component's infix upgrade buff description, relic effects from the item description.
-- Legendary sigil and relic variants all share the same generic legendary icon in the API. A bundled map (`LegendaryItemMap.json`, 89 legendary variants) points each variant to its exotic counterpart so the overlay shows the actual icon of the selected sigil or relic; the name and effect come from the legendary variant item.
+- Legendary sigil and relic variants all share the same generic legendary icon in the API. A bundled map (`LegendaryItemMap.json`, 169 legendary variants: 81 sigils and 88 relics) points each variant to its exotic counterpart so the overlay shows the actual icon of the selected sigil or relic; the name and effect come from the legendary variant item.
 - Icons are loaded through Blish HUD's render service texture cache.
 - The overlay hides while no character is logged in or the map is open.
 
