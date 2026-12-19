@@ -215,9 +215,21 @@ namespace entrhopi.SigilRelicHUD
             CharactersEquipment response = await api.V2.Characters[characterName].Equipment.GetAsync().ConfigureAwait(false);
             CharacterEquipment equipment = CharacterEquipment.FromApi(characterName, response);
 
-            var knownIds = new HashSet<int>(_itemCache.GetItems(localeKey).Keys);
-            List<int> missingIds = equipment.AllItemIds.Where(id => !knownIds.Contains(id)).Distinct().ToList();
-            var fetchedItems = new List<ItemInfo>();
+            Dictionary<int, ItemInfo> cachedItems = _itemCache.GetItems(localeKey);
+            var requiredIds = new HashSet<int>();
+
+            foreach (int itemId in equipment.AllItemIds) {
+                requiredIds.Add(itemId);
+
+                int baseItemId;
+
+                if (LegendaryItemMap.TryGetBaseItemId(itemId, out baseItemId)) {
+                    requiredIds.Add(baseItemId);
+                }
+            }
+
+            List<int> missingIds = requiredIds.Where(id => !cachedItems.ContainsKey(id)).ToList();
+            var fetchedItems = new Dictionary<int, ItemInfo>();
 
             if (missingIds.Count > 0) {
                 try {
@@ -225,8 +237,12 @@ namespace entrhopi.SigilRelicHUD
 
                     if (items != null) {
                         foreach (Item item in items) {
-                            if (item != null) {
-                                fetchedItems.Add(ItemInfo.FromApi(item));
+                            if (item == null) continue;
+
+                            ItemInfo info = ItemInfo.FromApi(item);
+
+                            if (info != null) {
+                                fetchedItems[info.Id] = info;
                             }
                         }
                     }
@@ -236,9 +252,10 @@ namespace entrhopi.SigilRelicHUD
                     foreach (int itemId in missingIds) {
                         try {
                             Item item = await api.V2.Items.GetAsync(itemId).ConfigureAwait(false);
+                            ItemInfo info = ItemInfo.FromApi(item);
 
-                            if (item != null) {
-                                fetchedItems.Add(ItemInfo.FromApi(item));
+                            if (info != null) {
+                                fetchedItems[info.Id] = info;
                             }
                         } catch (Exception itemException) {
                             Logger.Debug(itemException, "Failed to load item {itemId}.", itemId);
@@ -247,12 +264,36 @@ namespace entrhopi.SigilRelicHUD
                 }
             }
 
+            ResolveLegendaryIcons(fetchedItems, cachedItems);
+
             return new FetchResult {
                 CharacterName = characterName,
                 LocaleKey     = localeKey,
                 Equipment     = equipment,
-                Items         = fetchedItems
+                Items         = fetchedItems.Values.ToList()
             };
+        }
+
+        /// <summary>
+        /// Legendary sigil and relic variants share the generic legendary icon in the API. Use the
+        /// icon of the exotic counterpart so the overlay shows the icon of the selected sigil/relic.
+        /// </summary>
+        private static void ResolveLegendaryIcons(Dictionary<int, ItemInfo> fetchedItems, Dictionary<int, ItemInfo> cachedItems) {
+            foreach (ItemInfo item in fetchedItems.Values) {
+                int baseItemId;
+
+                if (!LegendaryItemMap.TryGetBaseItemId(item.Id, out baseItemId)) continue;
+
+                ItemInfo baseItem;
+
+                if (!fetchedItems.TryGetValue(baseItemId, out baseItem)) {
+                    cachedItems.TryGetValue(baseItemId, out baseItem);
+                }
+
+                if (baseItem != null && !string.IsNullOrWhiteSpace(baseItem.IconUrl)) {
+                    item.IconUrl = baseItem.IconUrl;
+                }
+            }
         }
 
         private void MergeItems(string localeKey, List<ItemInfo> items) {
