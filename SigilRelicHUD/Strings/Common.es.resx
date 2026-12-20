@@ -67,7 +67,7 @@
     <value>Tamaño de los iconos de sigilo y reliquia.</value>
   </data>
   <data name="SizeSmall" xml:space="preserve">
-    <value>Pequeño (23 px)</value>
+    <value>Pequeño (32 px)</value>
   </data>
   <data name="SizeMedium" xml:space="preserve">
     <value>Mediano (48 px)</value>

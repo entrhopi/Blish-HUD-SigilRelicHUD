@@ -27,7 +27,7 @@ namespace entrhopi.SigilRelicHUD
         public const int DefaultOffsetX = 0;
         public const int DefaultOffsetY = 150;
 
-        public const int SmallIconSize  = 23;
+        public const int SmallIconSize  = 32;
         public const int MediumIconSize = 48;
         public const int LargeIconSize  = 64;
 

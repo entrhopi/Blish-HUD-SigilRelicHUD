@@ -68,6 +68,7 @@
     <Compile Include="EquipmentModels.cs" />
     <Compile Include="EquipmentService.cs" />
     <Compile Include="ItemCache.cs" />
+    <Compile Include="ItemTooltipView.cs" />
     <Compile Include="LegendaryItemMap.cs" />
     <Compile Include="Module.cs" />
     <Compile Include="SigilRelicHUDSettingsView.cs" />
