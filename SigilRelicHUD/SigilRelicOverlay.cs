@@ -35,6 +35,9 @@ namespace entrhopi.SigilRelicHUD
         private readonly List<OverlayIcon> _icons = new List<OverlayIcon>();
         private readonly Dictionary<string, AsyncTexture2D> _textures = new Dictionary<string, AsyncTexture2D>(StringComparer.Ordinal);
 
+        private readonly ItemTooltipView _itemTooltipView;
+        private readonly Tooltip _itemTooltip;
+
         private CharacterEquipment _layoutEquipment;
         private bool _layoutShowRelic;
         private bool _layoutShowWeaponSet2;
@@ -66,6 +69,10 @@ namespace entrhopi.SigilRelicHUD
             _offsetX        = offsetX ?? throw new ArgumentNullException(nameof(offsetX));
             _offsetY        = offsetY ?? throw new ArgumentNullException(nameof(offsetY));
 
+            _itemTooltipView = new ItemTooltipView();
+            _itemTooltip     = new Tooltip(_itemTooltipView);
+            this.Tooltip     = _itemTooltip;
+
             this.Visible = false;
         }
 
@@ -89,7 +96,7 @@ namespace entrhopi.SigilRelicHUD
             if (!shouldShow || _icons.Count == 0) {
                 _hoveredIconIndex = -1;
                 this.Visible      = false;
-                SetTooltipText(null);
+                HideTooltip();
                 return;
             }
 
@@ -125,15 +132,21 @@ namespace entrhopi.SigilRelicHUD
                 }
             }
 
+            if (hoveredIndex == _hoveredIconIndex) return;
+
             _hoveredIconIndex = hoveredIndex;
 
-            SetTooltipText(hoveredIndex >= 0 ? BuildTooltip(_icons[hoveredIndex]) : null);
+            if (hoveredIndex >= 0) {
+                UpdateTooltipContent(_icons[hoveredIndex]);
+            } else {
+                HideTooltip();
+            }
         }
 
-        private void SetTooltipText(string text) {
-            if (string.Equals(this.BasicTooltipText, text, StringComparison.Ordinal)) return;
-
-            this.BasicTooltipText = text;
+        private void HideTooltip() {
+            if (_itemTooltip != null && _itemTooltip.Visible) {
+                _itemTooltip.Hide();
+            }
         }
 
         private void RebuildLayoutIfNeeded() {
@@ -209,7 +222,7 @@ namespace entrhopi.SigilRelicHUD
             }
 
             _hoveredIconIndex = -1;
-            SetTooltipText(null);
+            HideTooltip();
         }
 
         private void AddGroupIcons(int[] itemIds, EquipmentGroupKind group) {
@@ -228,12 +241,17 @@ namespace entrhopi.SigilRelicHUD
             }
         }
 
-        private string BuildTooltip(OverlayIcon icon) {
+        private void UpdateTooltipContent(OverlayIcon icon) {
             ItemInfo itemInfo;
+            bool hasItem = _service.TryGetItem(icon.ItemId, out itemInfo) && itemInfo != null;
 
-            if (!_service.TryGetItem(icon.ItemId, out itemInfo) || itemInfo == null) {
-                return string.Format(SigilRelicHUDStrings.UnknownItem, icon.ItemId);
-            }
+            string title = hasItem && !string.IsNullOrWhiteSpace(itemInfo.Name)
+                               ? itemInfo.Name
+                               : string.Format(SigilRelicHUDStrings.UnknownItem, icon.ItemId);
+
+            Color titleColor = hasItem
+                                   ? ItemTooltipView.GetRarityColor(itemInfo.Rarity)
+                                   : Color.White;
 
             string groupLabel = GetGroupLabel(icon.Group);
             string slotLine   = icon.Group == EquipmentGroupKind.Relic
@@ -242,17 +260,9 @@ namespace entrhopi.SigilRelicHUD
                                                     groupLabel,
                                                     icon.SlotIndex == 0 ? SigilRelicHUDStrings.SlotSigil1 : SigilRelicHUDStrings.SlotSigil2);
 
-            string text = string.IsNullOrWhiteSpace(itemInfo.Name)
-                              ? string.Format(SigilRelicHUDStrings.UnknownItem, icon.ItemId)
-                              : itemInfo.Name;
+            string effect = hasItem ? itemInfo.Effect : null;
 
-            text += "\n" + slotLine;
-
-            if (!string.IsNullOrWhiteSpace(itemInfo.Effect)) {
-                text += "\n\n" + itemInfo.Effect;
-            }
-
-            return text;
+            _itemTooltipView.SetContent(title, titleColor, slotLine, effect);
         }
 
         private static string GetGroupLabel(EquipmentGroupKind group) {
@@ -318,6 +328,14 @@ namespace entrhopi.SigilRelicHUD
 
         protected override void DisposeControl() {
             _disposed = true;
+
+            this.Tooltip = null;
+
+            if (_itemTooltip != null) {
+                _itemTooltip.Hide();
+                _itemTooltip.Dispose();
+            }
+
             _icons.Clear();
             _textures.Clear();
             base.DisposeControl();

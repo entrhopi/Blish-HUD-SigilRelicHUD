@@ -67,7 +67,7 @@
     <value>Größe der Sigil- und Relikt-Symbole.</value>
   </data>
   <data name="SizeSmall" xml:space="preserve">
-    <value>Klein (23 px)</value>
+    <value>Klein (32 px)</value>
   </data>
   <data name="SizeMedium" xml:space="preserve">
     <value>Mittel (48 px)</value>

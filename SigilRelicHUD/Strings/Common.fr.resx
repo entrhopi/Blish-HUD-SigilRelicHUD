@@ -67,7 +67,7 @@
     <value>Taille des icônes de sigille et de relique.</value>
   </data>
   <data name="SizeSmall" xml:space="preserve">
-    <value>Petit (23 px)</value>
+    <value>Petit (32 px)</value>
   </data>
   <data name="SizeMedium" xml:space="preserve">
     <value>Moyen (48 px)</value>

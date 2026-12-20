@@ -67,7 +67,7 @@
     <value>Size of the sigil and relic icons.</value>
   </data>
   <data name="SizeSmall" xml:space="preserve">
-    <value>Small (23 px)</value>
+    <value>Small (32 px)</value>
   </data>
   <data name="SizeMedium" xml:space="preserve">
     <value>Medium (48 px)</value>
