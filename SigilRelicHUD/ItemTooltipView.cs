@@ -1,3 +1,4 @@
+using Blish_HUD;
 using Blish_HUD.Common.UI.Views;
 using Blish_HUD.Controls;
 using Blish_HUD.Graphics.UI;
@@ -64,6 +65,7 @@ namespace entrhopi.SigilRelicHUD
                 _tooltipContainer = buildPanel;
 
                 _titleLabel  = CreateLabel(buildPanel, _titleColor);
+                _titleLabel.Font = GameService.Content.DefaultFont16;
                 _slotLabel   = CreateLabel(buildPanel, SlotColor);
                 _effectLabel = CreateLabel(buildPanel, EffectColor);
 
