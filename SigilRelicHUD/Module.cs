@@ -88,7 +88,7 @@ namespace entrhopi.SigilRelicHUD
 
             _alignment = settings.DefineSetting(
                 AlignmentSetting,
-                OverlayAlignment.Center,
+                OverlayAlignment.Left,
                 () => SigilRelicHUDStrings.AlignmentLabel,
                 () => SigilRelicHUDStrings.AlignmentDescription);
 
