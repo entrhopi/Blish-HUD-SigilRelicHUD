@@ -74,6 +74,7 @@
     <Compile Include="SigilRelicHUDSettingsView.cs" />
     <Compile Include="SigilRelicHUDStrings.cs" />
     <Compile Include="OverlayAnchor.cs" />
+    <Compile Include="OverlayMetrics.cs" />
     <Compile Include="SigilRelicOverlay.cs" />
   </ItemGroup>
   <ItemGroup>
