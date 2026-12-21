@@ -14,10 +14,7 @@ namespace entrhopi.SigilRelicHUD
     /// </summary>
     internal sealed class SigilRelicOverlay : Control
     {
-        private const int BorderSize        = 1;
-        private const int BaseIconSize      = 32;
-        private const int BaseIconSpacing   = 3;
-        private const int BaseGroupSpacing  = 12;
+        private const int BorderSize = OverlayMetrics.BorderSize;
 
         private static readonly Logger Logger = Logger.GetLogger<SigilRelicOverlay>();
 
@@ -185,8 +182,8 @@ namespace entrhopi.SigilRelicHUD
                 }
             }
 
-            int iconSpacing  = Math.Max(2, (int)Math.Round(iconSize * (double)BaseIconSpacing / BaseIconSize));
-            int groupSpacing = Math.Max(8, (int)Math.Round(iconSize * (double)BaseGroupSpacing / BaseIconSize));
+            int iconSpacing  = OverlayMetrics.GetIconSpacing(iconSize);
+            int groupSpacing = OverlayMetrics.GetGroupSpacing(iconSize);
 
             int x = BorderSize;
             EquipmentGroupKind? previousGroup = null;

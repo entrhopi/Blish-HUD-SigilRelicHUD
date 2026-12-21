@@ -104,8 +104,6 @@ namespace entrhopi.SigilRelicHUD
                 () => SigilRelicHUDStrings.OffsetYLabel,
                 () => SigilRelicHUDStrings.OffsetYDescription);
 
-            _offsetX.SetRange(OverlayAnchor.MinOffsetX, OverlayAnchor.MaxOffsetX);
-            _offsetY.SetRange(OverlayAnchor.MinOffsetY, OverlayAnchor.MaxOffsetY);
         }
 
         protected override void Initialize() {

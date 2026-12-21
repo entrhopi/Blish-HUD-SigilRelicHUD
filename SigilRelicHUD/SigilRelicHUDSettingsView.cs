@@ -154,15 +154,15 @@ namespace entrhopi.SigilRelicHUD
             _xRow = MakeSliderRow(SigilRelicHUDStrings.OffsetXLabel,
                                   SigilRelicHUDStrings.OffsetXDescription,
                                   _offsetX,
-                                  OverlayAnchor.MinOffsetX,
-                                  OverlayAnchor.MaxOffsetX,
+                                  () => GetOffsetLimits().MinX,
+                                  () => GetOffsetLimits().MaxX,
                                   contentWidth);
 
             _yRow = MakeSliderRow(SigilRelicHUDStrings.OffsetYLabel,
                                   SigilRelicHUDStrings.OffsetYDescription,
                                   _offsetY,
-                                  OverlayAnchor.MinOffsetY,
-                                  OverlayAnchor.MaxOffsetY,
+                                  () => GetOffsetLimits().MinY,
+                                  () => GetOffsetLimits().MaxY,
                                   contentWidth);
 
             _resetButton = new StandardButton {
@@ -187,6 +187,7 @@ namespace entrhopi.SigilRelicHUD
 
             _service.Changed                      += OnServiceChanged;
             GameService.Overlay.UserLocaleChanged += OnUserLocaleChanged;
+            GameService.Graphics.SpriteScreen.Resized += OnScreenResized;
 
             SyncControls();
         }
@@ -208,7 +209,7 @@ namespace entrhopi.SigilRelicHUD
             return checkbox;
         }
 
-        private SliderRow MakeSliderRow(string label, string description, SettingEntry<int> setting, int min, int max, int rowWidth) {
+        private SliderRow MakeSliderRow(string label, string description, SettingEntry<int> setting, Func<int> getMin, Func<int> getMax, int rowWidth) {
             var row = new Panel {
                 Size   = new Point(rowWidth, ROW_HEIGHT),
                 Parent = _root
@@ -232,16 +233,19 @@ namespace entrhopi.SigilRelicHUD
             int unitLeft    = boxLeft + TEXTBOX_WIDTH + ROW_SPACING;
 
             var data = new SliderRow {
-                Row        = row,
-                Setting    = setting,
-                Min        = min,
-                Max        = max,
-                Label      = labelControl
+                Row     = row,
+                Setting = setting,
+                GetMin  = getMin,
+                GetMax  = getMax,
+                Label   = labelControl
             };
 
+            int initialMin = getMin();
+            int initialMax = Math.Max(initialMin, getMax());
+
             data.Bar = new TrackBar {
-                MinValue         = min,
-                MaxValue         = max,
+                MinValue         = initialMin,
+                MaxValue         = initialMax,
                 Location         = new Point(sliderLeft, (ROW_HEIGHT - 16) / 2),
                 Size             = new Point(sliderWidth, 16),
                 BasicTooltipText = description,
@@ -265,6 +269,9 @@ namespace entrhopi.SigilRelicHUD
 
             data.Bar.ValueChanged += (sender, e) => {
                 if (_syncing) return;
+
+                int min = getMin();
+                int max = Math.Max(min, getMax());
 
                 setting.Value = MathHelper.Clamp((int)Math.Round(e.Value), min, max);
                 SyncSliderRows();
@@ -338,11 +345,26 @@ namespace entrhopi.SigilRelicHUD
                 value = row.Setting.Value;
             }
 
-            value = MathHelper.Clamp(value, row.Min, row.Max);
+            int min = row.GetMin();
+            int max = Math.Max(min, row.GetMax());
+
+            value = MathHelper.Clamp(value, min, max);
             row.Setting.Value = value;
 
             // Also snaps invalid or out-of-range text back to a valid number.
             SyncSliderRows();
+        }
+
+        private OffsetLimits GetOffsetLimits() {
+            Point screenSize = GameService.Graphics.SpriteScreen.Size;
+            int iconSize = OverlayAnchor.GetIconSize(_iconSize.Value);
+            Point overlaySize = OverlayMetrics.ComputeSize(_service.Equipment,
+                                                           _showRelic.Value,
+                                                           _showWeaponSet2.Value,
+                                                           _showAquatic.Value,
+                                                           iconSize);
+
+            return OverlayAnchor.GetOffsetLimits(screenSize, overlaySize, _alignment.Value);
         }
 
         private void OnResetButtonClick(object sender, MouseEventArgs e) {
@@ -372,6 +394,10 @@ namespace entrhopi.SigilRelicHUD
         }
 
         private void OnUserLocaleChanged(object sender, ValueEventArgs<CultureInfo> e) {
+            QueueRefresh();
+        }
+
+        private void OnScreenResized(object sender, EventArgs e) {
             QueueRefresh();
         }
 
@@ -496,10 +522,12 @@ namespace entrhopi.SigilRelicHUD
         private static void SyncSliderRow(SliderRow row) {
             if (row == null) return;
 
-            int value = MathHelper.Clamp(row.Setting.Value, row.Min, row.Max);
+            int min = row.GetMin();
+            int max = Math.Max(min, row.GetMax());
+            int value = MathHelper.Clamp(row.Setting.Value, min, max);
 
-            row.Bar.MinValue = row.Min;
-            row.Bar.MaxValue = row.Max;
+            row.Bar.MinValue = min;
+            row.Bar.MaxValue = max;
             row.Bar.Value    = value;
             row.Box.Text     = value.ToString(CultureInfo.InvariantCulture);
         }
@@ -585,6 +613,7 @@ namespace entrhopi.SigilRelicHUD
 
             _service.Changed                      -= OnServiceChanged;
             GameService.Overlay.UserLocaleChanged -= OnUserLocaleChanged;
+            GameService.Graphics.SpriteScreen.Resized -= OnScreenResized;
 
             if (_resetButton != null) {
                 _resetButton.Click -= OnResetButtonClick;
@@ -616,8 +645,8 @@ namespace entrhopi.SigilRelicHUD
             public TextBox Box;
             public Label Label;
             public SettingEntry<int> Setting;
-            public int Min;
-            public int Max;
+            public Func<int> GetMin;
+            public Func<int> GetMax;
         }
 
         private sealed class DropdownRow<T>
