@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   tag:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
       - name: Checkout
@@ -18,6 +18,11 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
 
       - name: Create version tag and release
         shell: bash
@@ -32,6 +37,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          manifest="manifest.json"
+          project="SigilRelicHUD.csproj"
+          module_file="bin/x64/Release/SigilRelicHUD.bhm"
+          original_ref="$(git symbolic-ref --short HEAD)"
+
+          build_module() {
+            rm -f "$module_file"
+            dotnet build "$project" -c Release -v minimal
+            if [ ! -f "$module_file" ]; then
+              echo "::error::Expected packaged module at $module_file was not produced."
+              exit 1
+            fi
+          }
+
           ensure_release() {
             local tag="$1"
 
@@ -40,10 +59,17 @@ jobs:
               return
             fi
 
+            echo "Building $tag for the GitHub release..."
+            git checkout --quiet "$tag"
+            build_module
+
             gh release create "$tag" \
               --title "$tag" \
               --generate-notes \
-              --verify-tag
+              --verify-tag \
+              "$module_file"
+
+            git checkout --quiet "$original_ref"
             echo "Created GitHub release $tag."
           }
 
@@ -51,9 +77,6 @@ jobs:
           git tag --list 'v[0-9]*.[0-9]*.[0-9]*' \
             | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
             > "$initial_tags" || true
-
-          manifest="manifest.json"
-          project="SigilRelicHUD.csproj"
 
           commits=""
           if [ -n "${BEFORE_SHA:-}" ] \
@@ -130,13 +153,22 @@ jobs:
               sed -i -E '0,/<FileVersion>[^<]+<\/FileVersion>/s//<FileVersion>'"$new_version"'.0<\/FileVersion>/' "$project"
             fi
 
+            if ! grep -q "\"version\": \"$new_version\"" "$manifest" \
+              || ! grep -q "<Version>$new_version</Version>" "$project"; then
+              echo "::error::Failed to bump the manifest and project version to $new_version."
+              exit 1
+            fi
+
             if ! git diff --quiet -- "$manifest" "$project"; then
+              echo "Building $tag..."
+              build_module
+
               git add "$manifest" "$project"
               git commit -m "release: $tag"
               git push origin HEAD:main
             fi
 
-            git tag -a "$tag" -m "Release $tag" HEAD
+            git tag -a "$tag" -m "Sigil & Relic HUD $tag" HEAD
             git push origin "refs/tags/$tag"
             echo "Created and pushed $tag for $commit ($subject)"
 
