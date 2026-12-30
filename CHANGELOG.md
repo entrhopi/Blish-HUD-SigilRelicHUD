@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Default overlay settings: Small icon size, horizontal offset 73 and vertical offset 175.
 
+### Fixed
+
+- Tooltips are now shown and hidden by the overlay itself instead of Blish HUD's automatic control tooltip, so disabling "Show tooltips" or leaving an icon no longer leaves the last tooltip visible on other icons.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added

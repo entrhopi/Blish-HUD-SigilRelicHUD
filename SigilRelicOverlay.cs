@@ -72,7 +72,6 @@ namespace entrhopi.SigilRelicHUD
 
             _itemTooltipView = new ItemTooltipView();
             _itemTooltip     = new Tooltip(_itemTooltipView);
-            this.Tooltip     = _itemTooltip;
 
             this.Visible = false;
         }
@@ -133,15 +132,42 @@ namespace entrhopi.SigilRelicHUD
                 }
             }
 
-            if (hoveredIndex == _hoveredIconIndex) return;
-
-            _hoveredIconIndex = hoveredIndex;
-
             if (hoveredIndex >= 0) {
-                UpdateTooltipContent(_icons[hoveredIndex]);
+                if (hoveredIndex != _hoveredIconIndex || !_itemTooltip.Visible) {
+                    _hoveredIconIndex = hoveredIndex;
+                    UpdateTooltipContent(_icons[hoveredIndex]);
+                    ShowTooltip();
+                }
             } else {
+                _hoveredIconIndex = -1;
                 HideTooltip();
             }
+        }
+
+        private void ShowTooltip() {
+            if (_itemTooltip == null) return;
+
+            _itemTooltip.CurrentControl = this;
+
+            if (!_itemTooltip.Visible) {
+                _itemTooltip.Show(GetTooltipLocation());
+            }
+        }
+
+        private Point GetTooltipLocation() {
+            const int mouseVerticalMargin = 36;
+
+            Point mouse = GameService.Input.Mouse.Position;
+
+            int top = mouse.Y - mouseVerticalMargin - _itemTooltip.Height > 0
+                          ? -mouseVerticalMargin - _itemTooltip.Height
+                          : mouseVerticalMargin;
+
+            int left = mouse.X + _itemTooltip.Width < GameService.Graphics.SpriteScreen.Width
+                           ? 0
+                           : -_itemTooltip.Width;
+
+            return mouse + new Point(left, top);
         }
 
         private void HideTooltip() {
@@ -395,8 +421,6 @@ namespace entrhopi.SigilRelicHUD
 
         protected override void DisposeControl() {
             _disposed = true;
-
-            this.Tooltip = null;
 
             if (_itemTooltip != null) {
                 _itemTooltip.Hide();
