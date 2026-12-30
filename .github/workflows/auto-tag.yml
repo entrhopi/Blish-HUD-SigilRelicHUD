@@ -52,7 +52,8 @@ jobs:
             | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
             > "$initial_tags" || true
 
-          manifest="SigilRelicHUD/manifest.json"
+          manifest="manifest.json"
+          project="SigilRelicHUD.csproj"
 
           commits=""
           if [ -n "${BEFORE_SHA:-}" ] \
@@ -123,9 +124,15 @@ jobs:
               sed -i -E '0,/"version"[[:space:]]*:[[:space:]]*"[^"]+"/s//"version": "'"$new_version"'"/' "$manifest"
             fi
 
-            if ! git diff --quiet -- "$manifest"; then
-              git add "$manifest"
-              git commit -m "Release $tag"
+            if [ -f "$project" ]; then
+              sed -i -E '0,/<Version>[^<]+<\/Version>/s//<Version>'"$new_version"'<\/Version>/' "$project"
+              sed -i -E '0,/<AssemblyVersion>[^<]+<\/AssemblyVersion>/s//<AssemblyVersion>'"$new_version"'.0<\/AssemblyVersion>/' "$project"
+              sed -i -E '0,/<FileVersion>[^<]+<\/FileVersion>/s//<FileVersion>'"$new_version"'.0<\/FileVersion>/' "$project"
+            fi
+
+            if ! git diff --quiet -- "$manifest" "$project"; then
+              git add "$manifest" "$project"
+              git commit -m "release: $tag"
               git push origin HEAD:main
             fi
 

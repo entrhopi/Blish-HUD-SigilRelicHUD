@@ -28,15 +28,26 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 3. Enable **Sigil & Relic HUD** in the module list and approve the `characters` and `inventories` API permissions.
 4. Log in to a character; the equipped sigils and relic appear 150 px above the bottom of the screen, starting at the horizontal center (left aligned). Visibility, tooltips, icon size, alignment and the X/Y offset can be changed in the module settings.
 
-## Building
+## Build
 
-Open `SigilRelicHUD/SigilRelicHUD.sln` in Visual Studio, or build with MSBuild:
-
-```
-msbuild SigilRelicHUD/SigilRelicHUD.sln /p:Configuration=Release /p:Platform=x64
+```powershell
+dotnet build SigilRelicHUD.csproj -c Release
 ```
 
-NuGet packages are restored from `SigilRelicHUD/packages.config` into `SigilRelicHUD/packages/`. The build produces `SigilRelicHUD/bin/x64/Release/SigilRelicHUD.bhm`.
+The packaged module is written to `bin\x64\Release\SigilRelicHUD.bhm`. The SDK-style `net472` project references Blish HUD `1.3.2` for compilation only; Blish HUD supplies its dependencies at runtime, so they are not packaged in the `.bhm`. `build\SigilRelicHUD.targets` packages the build output, `manifest.json` and `ref\` into the module archive.
+
+## Debugging
+
+`Properties\launchSettings.json` provides two Visual Studio debug profiles that launch Blish HUD from `C:\Projects\Blish.HUD\Blish HUD.exe`:
+
+- **Run with Blish HUD** – overlays Guild Wars 2 with the freshly built debug module.
+- **Run with Powershell HUD** – overlays a PowerShell console instead of the game:
+
+  ```text
+  --debug --module "$(ProjectDir)$(OutputPath)$(TargetName).bhm" -p powershell -w ConsoleWindowClass
+  ```
+
+Select the profile from Visual Studio's debug target dropdown and press **F5**. The module path is generated from `$(ProjectDir)$(OutputPath)$(TargetName).bhm`, so it follows the active build configuration automatically. Update `executablePath` in `Properties\launchSettings.json` if your local Blish HUD executable lives elsewhere.
 
 ## Requirements
 
