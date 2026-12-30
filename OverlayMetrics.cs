@@ -13,14 +13,53 @@ namespace entrhopi.SigilRelicHUD
         public const int BorderSize       = 1;
         public const int BaseIconSize     = 32;
         public const int BaseIconSpacing  = 3;
+        public const int BaseSetSpacing   = 6;
         public const int BaseGroupSpacing = 12;
 
         public static int GetIconSpacing(int iconSize) {
             return Math.Max(2, (int)Math.Round(iconSize * (double)BaseIconSpacing / BaseIconSize));
         }
 
+        public static int GetSetSpacing(int iconSize) {
+            return Math.Max(4, (int)Math.Round(iconSize * (double)BaseSetSpacing / BaseIconSize));
+        }
+
         public static int GetGroupSpacing(int iconSize) {
             return Math.Max(8, (int)Math.Round(iconSize * (double)BaseGroupSpacing / BaseIconSize));
+        }
+
+        /// <summary>
+        /// Returns the gap between two adjacent icons in the row: normal icon spacing inside a set,
+        /// the tighter set spacing between weapon set 1/2 (and between both aquatic sets), and the
+        /// wider group spacing between land weapon sets, aquatic sets and the relic.
+        /// </summary>
+        public static int GetGap(EquipmentGroupKind previousGroup, EquipmentGroupKind nextGroup, int iconSize) {
+            if (previousGroup == nextGroup) {
+                return GetIconSpacing(iconSize);
+            }
+
+            if (IsSameCategory(previousGroup, nextGroup)) {
+                return GetSetSpacing(iconSize);
+            }
+
+            return GetGroupSpacing(iconSize);
+        }
+
+        private static bool IsSameCategory(EquipmentGroupKind a, EquipmentGroupKind b) {
+            return GetCategory(a) == GetCategory(b);
+        }
+
+        private static int GetCategory(EquipmentGroupKind group) {
+            switch (group) {
+                case EquipmentGroupKind.WeaponSet1:
+                case EquipmentGroupKind.WeaponSet2:
+                    return 0;
+                case EquipmentGroupKind.AquaticSet1:
+                case EquipmentGroupKind.AquaticSet2:
+                    return 1;
+                default:
+                    return 2;
+            }
         }
 
         /// <summary>
@@ -37,46 +76,42 @@ namespace entrhopi.SigilRelicHUD
             int iconSize) {
             if (equipment == null) return Point.Zero;
 
-            int icons  = 0;
-            int groups = 0;
-            int gaps   = 0;
+            int width = BorderSize * 2;
+            EquipmentGroupKind? previousGroup = null;
 
-            AddGroup(EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.WeaponSet1, getItemInfo), showMissingSigils, ref icons, ref groups, ref gaps);
+            void AddSegment(EquipmentGroupKind group, List<int> slotIds) {
+                if (slotIds == null) return;
+
+                foreach (int itemId in slotIds) {
+                    if (itemId <= 0 && !showMissingSigils) continue;
+
+                    if (previousGroup.HasValue) {
+                        width += GetGap(previousGroup.Value, group, iconSize);
+                    }
+
+                    width += iconSize;
+                    previousGroup = group;
+                }
+            }
+
+            AddSegment(EquipmentGroupKind.WeaponSet1, EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.WeaponSet1, getItemInfo));
 
             if (showWeaponSet2) {
-                AddGroup(EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.WeaponSet2, getItemInfo), showMissingSigils, ref icons, ref groups, ref gaps);
+                AddSegment(EquipmentGroupKind.WeaponSet2, EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.WeaponSet2, getItemInfo));
             }
 
             if (showAquatic) {
-                AddGroup(EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.Aquatic, getItemInfo), showMissingSigils, ref icons, ref groups, ref gaps);
+                AddSegment(EquipmentGroupKind.AquaticSet1, EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.AquaticSet1, getItemInfo));
+                AddSegment(EquipmentGroupKind.AquaticSet2, EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.AquaticSet2, getItemInfo));
             }
 
             if (showRelic && equipment.RelicItemId.HasValue) {
-                AddGroup(new List<int> { equipment.RelicItemId.Value }, showMissingSigils, ref icons, ref groups, ref gaps);
+                AddSegment(EquipmentGroupKind.Relic, new List<int> { equipment.RelicItemId.Value });
             }
 
-            if (icons == 0) return Point.Zero;
+            if (!previousGroup.HasValue) return Point.Zero;
 
-            int width  = (BorderSize * 2) + (icons * iconSize) + (gaps * GetIconSpacing(iconSize)) + ((groups - 1) * GetGroupSpacing(iconSize));
-            int height = iconSize + (BorderSize * 2);
-
-            return new Point(width, height);
-        }
-
-        private static void AddGroup(List<int> slotIds, bool includeMissing, ref int icons, ref int groups, ref int gaps) {
-            if (slotIds == null) return;
-
-            int count = 0;
-
-            foreach (int itemId in slotIds) {
-                if (itemId > 0 || includeMissing) count++;
-            }
-
-            if (count == 0) return;
-
-            icons  += count;
-            groups += 1;
-            gaps   += count - 1;
+            return new Point(width, iconSize + (BorderSize * 2));
         }
     }
 }

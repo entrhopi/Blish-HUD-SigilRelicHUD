@@ -4,11 +4,14 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 
 ## Features
 
-- **Equipped sigils and relic next to the skill bar**: shows the sigils of weapon set 1 and weapon set 2, the aquatic weapon sigils (when any are equipped) and the relic, grouped in a single icon row. Empty slots and groups are hidden.
+- **Equipped sigils and relic next to the skill bar**: shows the sigils of weapon set 1 and weapon set 2, the sigils of both aquatic weapon sets (when any are equipped) and the relic, grouped in a single icon row. Empty slots and groups are hidden.
 - **Hover tooltips**: hovering an icon shows an in-game-style tooltip with the item name in its rarity color (junk, basic, fine, masterwork, rare, exotic, ascended or legendary) and one font size larger than the rest of the tooltip, the weapon set and sigil slot (or relic) and the effect text from the API.
 - **Anchored positioning**: offset 0 horizontally is the horizontal center of the screen and offset 0 vertically is the bottom of the screen. The icon row can be aligned left, center or right relative to the horizontal anchor (default: left). Default offsets are horizontal 73 and vertical 175 (175 px above the bottom of the screen). Positions are in Blish HUD UI units, so they follow UI size, UI scale and resolution changes. Offsets are limited to the current game window, so the overlay can only be moved within the visible game area. **Reset Offset** returns the offsets to their defaults (horizontal 73, vertical 175).
 - **Icon size**: a dropdown selects the icon size: Small (32 px, default), Medium (48 px) or Large (64 px). Icon spacing and group gaps scale with the size.
+- **Spacing**: sigils of the same set sit close together; weapon set 1 and 2 are separated by a smaller set gap (6 px at Small, scaling with icon size), and both aquatic sets use the same gap. Wider group gaps separate the land sets, the aquatic sets and the relic.
 - **Missing-sigil indicator**: empty weapon sigil slots (for example a two-handed weapon with only one sigil, or an off-hand without a sigil) are shown as dim placeholder slots with a plus sign. Hovering one tells you which slot is empty. Can be turned off with **Show missing sigils** in the module settings.
+- **Weapon set numbers**: all weapon set sigil icons (weapon sets 1 and 2 and both aquatic sets) carry a small `1` or `2` in the bottom-right corner, so the sets can be told apart at a glance.
+- **Underwater marker**: aquatic sigil icons (including empty aquatic sigil placeholders) carry a small water-drop badge in the bottom-right corner, layered above the icon and below the set number with part of the drop sticking out to the left of the number, so they can be told apart from the land weapon sigils at a glance.
 - **Visibility settings**: toggle the whole overlay, the relic, weapon set 2, aquatic sigils, missing-sigil placeholders and tooltips independently.
 - **Automatic refresh**: equipment is loaded for the active character (from Mumble), refreshed immediately on character changes and polled every 30 seconds while in game. Item names, icons and effects are cached per language so only new item IDs are requested.
 - Localized for English, German, French and Spanish, following Blish HUD's configured language.
@@ -16,10 +19,12 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 ## How it works
 
 - Uses Blish HUD's `Gw2ApiManager` subtoken with the `characters` and `inventories` API permissions (the GW2 API requires one of `builds`/`inventories` in addition to `characters` for the equipment endpoint) to call `/v2/characters/:id/equipment` and reads the active equipment tab (legendary armory entries from inactive tabs are ignored).
-- Weapon sigils come from the `upgrades` array of the weapon slots (`WeaponA1`/`WeaponA2`, `WeaponB1`/`WeaponB2`, `WeaponAquaticA`/`WeaponAquaticB`); the relic comes from the `Relic` slot.
+- Weapon sigils come from the `upgrades` array of the weapon slots (`WeaponA1`/`WeaponA2`, `WeaponB1`/`WeaponB2`, and the two separate aquatic sets `WeaponAquaticA` and `WeaponAquaticB`); the relic comes from the `Relic` slot.
 - Item names, icons and effect texts are resolved from `/v2/items`. Sigil effects are read from the upgrade component's infix upgrade buff description, relic effects from the item description.
 - Legendary sigil and relic variants all share the same generic legendary icon in the API. A bundled map (`LegendaryItemMap.json`, 169 legendary variants: 81 sigils and 88 relics) points each variant to its exotic counterpart so the overlay shows the actual icon of the selected sigil or relic; the name and effect come from the legendary variant item.
 - Icons are loaded through Blish HUD's render service texture cache.
+- Aquatic sigil icons and empty aquatic sigil placeholders are drawn with a small water-drop marker (`ref\underwater.png`) in the bottom-right corner, layered above the sigil icon and below the set number; the drop is anchored to the number's left edge so the same part of it sticks out beside both the `1` and the `2`.
+- Weapon set markers (`1`/`2`) are drawn with Blish HUD's Menomonia font in the bottom-right corner for the land sets and both aquatic sets; all marker sizes scale with the icon size, and empty sigil placeholders get the marker of their group as well.
 - The overlay hides while no character is logged in or the map is open.
 
 ## Usage

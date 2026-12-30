@@ -23,8 +23,11 @@ namespace entrhopi.SigilRelicHUD
                 case EquipmentGroupKind.WeaponSet2:
                     slotNames = new[] { "WeaponB1", "WeaponB2" };
                     break;
-                case EquipmentGroupKind.Aquatic:
-                    slotNames = new[] { "WeaponAquaticA", "WeaponAquaticB" };
+                case EquipmentGroupKind.AquaticSet1:
+                    slotNames = new[] { "WeaponAquaticA" };
+                    break;
+                case EquipmentGroupKind.AquaticSet2:
+                    slotNames = new[] { "WeaponAquaticB" };
                     break;
                 default:
                     return slots;

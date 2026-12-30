@@ -120,6 +120,7 @@ namespace entrhopi.SigilRelicHUD
 
             _overlay = new SigilRelicOverlay(
                 _service,
+                ContentsManager.GetTexture("underwater.png", null),
                 _showOverlay,
                 _showRelic,
                 _showWeaponSet2,

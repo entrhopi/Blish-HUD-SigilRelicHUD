@@ -4,6 +4,7 @@ using Blish_HUD.Controls;
 using Blish_HUD.Settings;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoGame.Extended.BitmapFonts;
 using System;
 using System.Collections.Generic;
 
@@ -14,11 +15,15 @@ namespace entrhopi.SigilRelicHUD
     /// </summary>
     internal sealed class SigilRelicOverlay : Control
     {
-        private const int BorderSize = OverlayMetrics.BorderSize;
+        private const int BorderSize           = OverlayMetrics.BorderSize;
+        private const int MarkerCornerInset    = 1;
+        private const int MarkerStrokeDistance = 1;
+        private const int BaseDropOverlap      = 5;
 
         private static readonly Logger Logger = Logger.GetLogger<SigilRelicOverlay>();
 
         private readonly EquipmentService _service;
+        private readonly Texture2D _underwaterMarker;
         private readonly SettingEntry<bool> _showOverlay;
         private readonly SettingEntry<bool> _showRelic;
         private readonly SettingEntry<bool> _showWeaponSet2;
@@ -47,6 +52,7 @@ namespace entrhopi.SigilRelicHUD
 
         public SigilRelicOverlay(
             EquipmentService service,
+            Texture2D underwaterMarker,
             SettingEntry<bool> showOverlay,
             SettingEntry<bool> showRelic,
             SettingEntry<bool> showWeaponSet2,
@@ -58,17 +64,18 @@ namespace entrhopi.SigilRelicHUD
             SettingEntry<int> offsetX,
             SettingEntry<int> offsetY)
         {
-            _service        = service ?? throw new ArgumentNullException(nameof(service));
-            _showOverlay    = showOverlay ?? throw new ArgumentNullException(nameof(showOverlay));
-            _showRelic      = showRelic ?? throw new ArgumentNullException(nameof(showRelic));
-            _showWeaponSet2 = showWeaponSet2 ?? throw new ArgumentNullException(nameof(showWeaponSet2));
+            _service           = service ?? throw new ArgumentNullException(nameof(service));
+            _underwaterMarker  = underwaterMarker;
+            _showOverlay       = showOverlay ?? throw new ArgumentNullException(nameof(showOverlay));
+            _showRelic         = showRelic ?? throw new ArgumentNullException(nameof(showRelic));
+            _showWeaponSet2    = showWeaponSet2 ?? throw new ArgumentNullException(nameof(showWeaponSet2));
             _showAquatic       = showAquatic ?? throw new ArgumentNullException(nameof(showAquatic));
             _showMissingSigils = showMissingSigils ?? throw new ArgumentNullException(nameof(showMissingSigils));
             _showTooltips      = showTooltips ?? throw new ArgumentNullException(nameof(showTooltips));
-            _iconSize       = iconSize ?? throw new ArgumentNullException(nameof(iconSize));
-            _alignment      = alignment ?? throw new ArgumentNullException(nameof(alignment));
-            _offsetX        = offsetX ?? throw new ArgumentNullException(nameof(offsetX));
-            _offsetY        = offsetY ?? throw new ArgumentNullException(nameof(offsetY));
+            _iconSize          = iconSize ?? throw new ArgumentNullException(nameof(iconSize));
+            _alignment         = alignment ?? throw new ArgumentNullException(nameof(alignment));
+            _offsetX           = offsetX ?? throw new ArgumentNullException(nameof(offsetX));
+            _offsetY           = offsetY ?? throw new ArgumentNullException(nameof(offsetY));
 
             _itemTooltipView = new ItemTooltipView();
             _itemTooltip     = new Tooltip(_itemTooltipView);
@@ -206,7 +213,8 @@ namespace entrhopi.SigilRelicHUD
                 }
 
                 if (_layoutShowAquatic) {
-                    AddWeaponGroupIcons(equipment, EquipmentGroupKind.Aquatic);
+                    AddWeaponGroupIcons(equipment, EquipmentGroupKind.AquaticSet1);
+                    AddWeaponGroupIcons(equipment, EquipmentGroupKind.AquaticSet2);
                 }
 
                 if (_layoutShowRelic && equipment.RelicItemId.HasValue) {
@@ -214,15 +222,12 @@ namespace entrhopi.SigilRelicHUD
                 }
             }
 
-            int iconSpacing  = OverlayMetrics.GetIconSpacing(iconSize);
-            int groupSpacing = OverlayMetrics.GetGroupSpacing(iconSize);
-
             int x = BorderSize;
             EquipmentGroupKind? previousGroup = null;
 
             foreach (OverlayIcon icon in _icons) {
                 if (previousGroup.HasValue) {
-                    x += previousGroup.Value == icon.Group ? iconSpacing : groupSpacing;
+                    x += OverlayMetrics.GetGap(previousGroup.Value, icon.Group, iconSize);
                 }
 
                 icon.Bounds = new Rectangle(x, BorderSize, iconSize, iconSize);
@@ -323,7 +328,8 @@ namespace entrhopi.SigilRelicHUD
             switch (group) {
                 case EquipmentGroupKind.WeaponSet1: return SigilRelicHUDStrings.GroupWeaponSet1;
                 case EquipmentGroupKind.WeaponSet2: return SigilRelicHUDStrings.GroupWeaponSet2;
-                case EquipmentGroupKind.Aquatic:    return SigilRelicHUDStrings.GroupAquatic;
+                case EquipmentGroupKind.AquaticSet1:
+                case EquipmentGroupKind.AquaticSet2: return SigilRelicHUDStrings.GroupAquatic;
                 case EquipmentGroupKind.Relic:      return SigilRelicHUDStrings.GroupRelic;
                 default:                            return group.ToString();
             }
@@ -363,26 +369,143 @@ namespace entrhopi.SigilRelicHUD
 
                 if (icon.IsMissing) {
                     PaintMissingIcon(spriteBatch, rect, hovered);
-                    continue;
+                } else {
+                    spriteBatch.DrawOnCtrl(this,
+                                           ContentService.Textures.Pixel,
+                                           new Rectangle(rect.X - BorderSize, rect.Y - BorderSize, rect.Width + (BorderSize * 2), rect.Height + (BorderSize * 2)),
+                                           hovered ? hoverBorder : normalBorder);
+
+                    spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, rect, background);
+
+                    ItemInfo itemInfo;
+
+                    if (_service.TryGetItem(icon.ItemId, out itemInfo) && itemInfo != null) {
+                        AsyncTexture2D texture = GetTexture(itemInfo.IconUrl);
+
+                        if (texture != null) {
+                            spriteBatch.DrawOnCtrl(this, texture, rect, Color.White);
+                        }
+                    }
                 }
 
-                spriteBatch.DrawOnCtrl(this,
-                                       ContentService.Textures.Pixel,
-                                       new Rectangle(rect.X - BorderSize, rect.Y - BorderSize, rect.Width + (BorderSize * 2), rect.Height + (BorderSize * 2)),
-                                       hovered ? hoverBorder : normalBorder);
-
-                spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, rect, background);
-
-                ItemInfo itemInfo;
-
-                if (_service.TryGetItem(icon.ItemId, out itemInfo) && itemInfo != null) {
-                    AsyncTexture2D texture = GetTexture(itemInfo.IconUrl);
-
-                    if (texture != null) {
-                        spriteBatch.DrawOnCtrl(this, texture, rect, Color.White);
+                switch (icon.Group) {
+                    case EquipmentGroupKind.WeaponSet1:
+                        PaintWeaponSetMarker(spriteBatch, rect, "1");
+                        break;
+                    case EquipmentGroupKind.WeaponSet2:
+                        PaintWeaponSetMarker(spriteBatch, rect, "2");
+                        break;
+                    case EquipmentGroupKind.AquaticSet1: {
+                        int numberLeft = GetWeaponSetMarkerLeft(rect, "1");
+                        PaintAquaticMarker(spriteBatch, rect, numberLeft);
+                        PaintWeaponSetMarker(spriteBatch, rect, "1");
+                        break;
+                    }
+                    case EquipmentGroupKind.AquaticSet2: {
+                        int numberLeft = GetWeaponSetMarkerLeft(rect, "2");
+                        PaintAquaticMarker(spriteBatch, rect, numberLeft);
+                        PaintWeaponSetMarker(spriteBatch, rect, "2");
+                        break;
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Draws the weapon set number on sigil icons (including empty placeholder slots) in the
+        /// bottom-right corner.
+        /// </summary>
+        private void PaintWeaponSetMarker(SpriteBatch spriteBatch, Rectangle rect, string number) {
+            int iconSize = Math.Min(rect.Width, rect.Height);
+            BitmapFont font = GetWeaponSetMarkerFont(iconSize);
+
+            if (font == null) return;
+
+            BitmapFontRegion glyph = font.GetCharacterRegion(number[0]);
+
+            if (glyph == null) return;
+
+            // DrawStringOnCtrl offsets glyphs by XOffset/YOffset; compensate so the visible glyph
+            // (plus its 1 px stroke) ends up one pixel from the icon's right and bottom edges.
+            int glyphRight  = rect.Right - MarkerCornerInset - MarkerStrokeDistance;
+            int glyphBottom = rect.Bottom - MarkerCornerInset - MarkerStrokeDistance;
+            var destination = new Rectangle(glyphRight - glyph.Width - glyph.XOffset,
+                                            glyphBottom - glyph.Height - glyph.YOffset,
+                                            glyph.Width,
+                                            glyph.Height);
+
+            spriteBatch.DrawStringOnCtrl(this,
+                                         number,
+                                         font,
+                                         destination,
+                                         Color.White,
+                                         false,
+                                         true,
+                                         MarkerStrokeDistance,
+                                         HorizontalAlignment.Left,
+                                         VerticalAlignment.Top);
+        }
+
+        private int GetWeaponSetMarkerLeft(Rectangle rect, string number) {
+            int iconSize = Math.Min(rect.Width, rect.Height);
+            BitmapFont font = GetWeaponSetMarkerFont(iconSize);
+
+            if (font == null) return -1;
+
+            BitmapFontRegion glyph = font.GetCharacterRegion(number[0]);
+
+            if (glyph == null) return -1;
+
+            return rect.Right - MarkerCornerInset - (MarkerStrokeDistance * 2) - glyph.Width;
+        }
+
+        private static BitmapFont GetWeaponSetMarkerFont(int iconSize) {
+            ContentService.FontSize fontSize;
+
+            if (iconSize <= 40) {
+                fontSize = ContentService.FontSize.Size12;
+            } else if (iconSize <= 56) {
+                fontSize = ContentService.FontSize.Size24;
+            } else {
+                fontSize = ContentService.FontSize.Size36;
+            }
+
+            return GameService.Content.GetFont(ContentService.FontFace.Menomonia, fontSize, ContentService.FontStyle.Bold);
+        }
+
+        /// <summary>
+        /// Draws the underwater marker on aquatic sigil icons (including empty placeholder slots)
+        /// in the bottom-right corner, layered above the icon and below the set number. The drop
+        /// is positioned relative to the number's left edge so the same part of it sticks out
+        /// under both set numbers.
+        /// </summary>
+        private void PaintAquaticMarker(SpriteBatch spriteBatch, Rectangle rect, int numberOuterLeft) {
+            if (_underwaterMarker == null) return;
+
+            // Underwater.png is a 20x20 texture; crop to the visible drop (3,1,14,18) so it sits
+            // flush in the icon's bottom-right corner despite the transparent margins.
+            const int sourceX      = 3;
+            const int sourceY      = 1;
+            const int sourceWidth  = 14;
+            const int sourceHeight = 18;
+
+            int iconSize      = Math.Min(rect.Width, rect.Height);
+            int markerSize    = Math.Max(12, (int)Math.Round(iconSize * 0.5));
+            int visibleWidth  = Math.Max(1, (int)Math.Round(sourceWidth * (double)markerSize / _underwaterMarker.Width));
+            int visibleHeight = Math.Max(1, (int)Math.Round(sourceHeight * (double)markerSize / _underwaterMarker.Height));
+            int overlap       = Math.Max(2, (int)Math.Round(iconSize * (double)BaseDropOverlap / OverlayMetrics.BaseIconSize));
+
+            int rightEdge = numberOuterLeft > 0
+                                ? numberOuterLeft + overlap
+                                : rect.Right - MarkerCornerInset;
+
+            var sourceRect = new Rectangle(sourceX, sourceY, sourceWidth, sourceHeight);
+            var markerRect = new Rectangle(rightEdge - visibleWidth,
+                                           rect.Bottom - MarkerCornerInset - visibleHeight,
+                                           visibleWidth,
+                                           visibleHeight);
+
+            spriteBatch.DrawOnCtrl(this, _underwaterMarker, markerRect, sourceRect, Color.White);
         }
 
         /// <summary>

@@ -10,9 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Missing-sigil indicator: empty weapon sigil slots (such as a two-handed weapon with only one sigil or an off-hand without a sigil) are shown as dim placeholder slots with a tooltip. Can be toggled with the "Show missing sigils" setting.
+- Underwater marker: aquatic sigil icons (including empty aquatic sigil placeholders) show a small water-drop badge in the bottom-right corner, layered above the sigil icon and below its set number with part of the drop sticking out to the left of the number, so they can be distinguished from land weapon sigils at a glance.
+- Weapon set numbers: all weapon set sigil icons, including both aquatic sets (and empty sigil placeholders), show a small `1` or `2` in the bottom-right corner.
 
 ### Changed
 
+- Weapon set spacing: weapon set 1 and 2 are closer together, and the two aquatic weapon sets (`WeaponAquaticA`/`WeaponAquaticB`) are now laid out as separate aquatic sets with the same spacing between them. Wider group gaps remain between land sets, aquatic sets and the relic. Aquatic sigil tooltips now also number each aquatic weapon's two sigil slots correctly.
 - Default overlay settings: Small icon size, horizontal offset 73 and vertical offset 175.
 
 ### Fixed

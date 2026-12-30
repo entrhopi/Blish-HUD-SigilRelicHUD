@@ -13,7 +13,8 @@ namespace entrhopi.SigilRelicHUD
     {
         WeaponSet1,
         WeaponSet2,
-        Aquatic,
+        AquaticSet1,
+        AquaticSet2,
         Relic
     }
 
