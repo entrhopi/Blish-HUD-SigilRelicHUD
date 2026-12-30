@@ -2,6 +2,10 @@
 
 A Blish HUD module that shows the sigils and relic equipped on your active character next to the skill bar, so you notice when a fight-specific sigil is still equipped.
 
+## In-game demo
+
+![Sigil & Relic HUD overlay in game next to the skill bar](assets/sigil-relic-hud-demo.png)
+
 ## Features
 
 - **Equipped sigils and relic next to the skill bar**: shows the sigils of weapon set 1 and weapon set 2, the sigils of both aquatic weapon sets (when any are equipped) and the relic, grouped in a single icon row. Empty slots and groups are hidden.
