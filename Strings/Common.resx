@@ -106,7 +106,7 @@
     <value>Reset Offset</value>
   </data>
   <data name="ResetOffsetTooltip" xml:space="preserve">
-    <value>Resets the horizontal offset to 0 (screen center) and the vertical offset to its default (150 px above the bottom of the screen).</value>
+    <value>Resets the horizontal offset to 73 and the vertical offset to 175 (the default overlay position).</value>
   </data>
   <data name="GroupWeaponSet1" xml:space="preserve">
     <value>Weapon Set 1</value>

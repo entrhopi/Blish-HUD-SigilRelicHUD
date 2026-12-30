@@ -106,7 +106,7 @@
     <value>Restablecer desplazamiento</value>
   </data>
   <data name="ResetOffsetTooltip" xml:space="preserve">
-    <value>Restablece el desplazamiento horizontal a 0 (centro de la pantalla) y el desplazamiento vertical a su valor predeterminado (150 px por encima del borde inferior de la pantalla).</value>
+    <value>Restablece el desplazamiento horizontal a 73 y el desplazamiento vertical a 175 (posición predeterminada de la superposición).</value>
   </data>
   <data name="GroupWeaponSet1" xml:space="preserve">
     <value>Conjunto de armas 1</value>

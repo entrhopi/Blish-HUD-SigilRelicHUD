@@ -106,7 +106,7 @@
     <value>Versatz zurücksetzen</value>
   </data>
   <data name="ResetOffsetTooltip" xml:space="preserve">
-    <value>Setzt den horizontalen Versatz auf 0 (Bildschirmmitte) und den vertikalen Versatz auf den Standardwert (150 px über dem unteren Bildschirmrand) zurück.</value>
+    <value>Setzt den horizontalen Versatz auf 73 und den vertikalen Versatz auf 175 zurück (Standardposition des Overlays).</value>
   </data>
   <data name="GroupWeaponSet1" xml:space="preserve">
     <value>Waffenset 1</value>

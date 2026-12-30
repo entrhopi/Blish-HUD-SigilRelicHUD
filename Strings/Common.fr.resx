@@ -106,7 +106,7 @@
     <value>Réinitialiser le décalage</value>
   </data>
   <data name="ResetOffsetTooltip" xml:space="preserve">
-    <value>Rétablit le décalage horizontal à 0 (centre de l'écran) et le décalage vertical à sa valeur par défaut (150 px au-dessus du bas de l'écran).</value>
+    <value>Rétablit le décalage horizontal à 73 et le décalage vertical à 175 (position par défaut de la superposition).</value>
   </data>
   <data name="GroupWeaponSet1" xml:space="preserve">
     <value>Set d'armes 1</value>

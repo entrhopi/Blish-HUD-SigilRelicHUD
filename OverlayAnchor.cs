@@ -33,8 +33,8 @@ namespace entrhopi.SigilRelicHUD
     /// </summary>
     internal static class OverlayAnchor
     {
-        public const int DefaultOffsetX = 0;
-        public const int DefaultOffsetY = 150;
+        public const int DefaultOffsetX = 73;
+        public const int DefaultOffsetY = 175;
 
         public const int SmallIconSize  = 32;
         public const int MediumIconSize = 48;

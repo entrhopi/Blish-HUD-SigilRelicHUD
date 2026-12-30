@@ -82,7 +82,7 @@ namespace entrhopi.SigilRelicHUD
 
             _iconSize = settings.DefineSetting(
                 IconSizePresetSetting,
-                OverlayIconSize.Medium,
+                OverlayIconSize.Small,
                 () => SigilRelicHUDStrings.IconSizeLabel,
                 () => SigilRelicHUDStrings.IconSizeDescription);
 

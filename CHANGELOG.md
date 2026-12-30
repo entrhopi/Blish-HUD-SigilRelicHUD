@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Default overlay settings: Small icon size, horizontal offset 73 and vertical offset 175.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added
