@@ -37,9 +37,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          manifest="manifest.json"
-          project="SigilRelicHUD.csproj"
-          module_file="bin/x64/Release/SigilRelicHUD.bhm"
+          manifest="SigilRelicHUD/manifest.json"
+          project="SigilRelicHUD/SigilRelicHUD.csproj"
+          module_file="SigilRelicHUD/bin/x64/Release/SigilRelicHUD.bhm"
           original_ref="$(git symbolic-ref --short HEAD)"
 
           build_module() {

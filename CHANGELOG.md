@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Project layout: moved the project, solution, sources, manifest, `build` targets, `Properties`, `ref` assets and `Strings` into the `SigilRelicHUD\` subfolder; updated the README and release workflow paths.
 - Weapon set spacing: weapon set 1 and 2 are closer together, and the two aquatic weapon sets (`WeaponAquaticA`/`WeaponAquaticB`) are now laid out as separate aquatic sets with the same spacing between them. Wider group gaps remain between land sets, aquatic sets and the relic. Aquatic sigil tooltips now also number each aquatic weapon's two sigil slots correctly.
 - Default overlay settings: Small icon size, horizontal offset 73 and vertical offset 175.
 

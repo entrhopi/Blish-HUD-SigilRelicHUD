@@ -27,7 +27,7 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 - Item names, icons and effect texts are resolved from `/v2/items`. Sigil effects are read from the upgrade component's infix upgrade buff description, relic effects from the item description.
 - Legendary sigil and relic variants all share the same generic legendary icon in the API. A bundled map (`LegendaryItemMap.json`, 169 legendary variants: 81 sigils and 88 relics) points each variant to its exotic counterpart so the overlay shows the actual icon of the selected sigil or relic; the name and effect come from the legendary variant item.
 - Icons are loaded through Blish HUD's render service texture cache.
-- Aquatic sigil icons and empty aquatic sigil placeholders are drawn with a small water-drop marker (`ref\underwater.png`) in the bottom-right corner, layered above the sigil icon and below the set number; the drop is anchored to the number's left edge so the same part of it sticks out beside both the `1` and the `2`.
+- Aquatic sigil icons and empty aquatic sigil placeholders are drawn with a small water-drop marker (`SigilRelicHUD\ref\underwater.png`) in the bottom-right corner, layered above the sigil icon and below the set number; the drop is anchored to the number's left edge so the same part of it sticks out beside both the `1` and the `2`.
 - Weapon set markers (`1`/`2`) are drawn with Blish HUD's Menomonia font in the bottom-right corner for the land sets and both aquatic sets; all marker sizes scale with the icon size, and empty sigil placeholders get the marker of their group as well.
 - The overlay hides while no character is logged in or the map is open.
 
@@ -41,14 +41,14 @@ A Blish HUD module that shows the sigils and relic equipped on your active chara
 ## Build
 
 ```powershell
-dotnet build SigilRelicHUD.csproj -c Release
+dotnet build SigilRelicHUD\SigilRelicHUD.csproj -c Release
 ```
 
-The packaged module is written to `bin\x64\Release\SigilRelicHUD.bhm`. The SDK-style `net472` project references Blish HUD `1.3.2` for compilation only; Blish HUD supplies its dependencies at runtime, so they are not packaged in the `.bhm`. `build\SigilRelicHUD.targets` packages the build output, `manifest.json` and `ref\` into the module archive.
+The packaged module is written to `SigilRelicHUD\bin\x64\Release\SigilRelicHUD.bhm`. The SDK-style `net472` project in `SigilRelicHUD\` references Blish HUD `1.3.2` for compilation only; Blish HUD supplies its dependencies at runtime, so they are not packaged in the `.bhm`. `SigilRelicHUD\build\SigilRelicHUD.targets` packages the build output, `manifest.json` and `ref\` into the module archive.
 
 ## Debugging
 
-`Properties\launchSettings.json` provides two Visual Studio debug profiles that launch Blish HUD from `C:\Projects\Blish.HUD\Blish HUD.exe`:
+`SigilRelicHUD\Properties\launchSettings.json` provides two Visual Studio debug profiles that launch Blish HUD from `C:\Projects\Blish.HUD\Blish HUD.exe`:
 
 - **Run with Blish HUD** – overlays Guild Wars 2 with the freshly built debug module.
 - **Run with Powershell HUD** – overlays a PowerShell console instead of the game:
@@ -57,7 +57,7 @@ The packaged module is written to `bin\x64\Release\SigilRelicHUD.bhm`. The SDK-s
   --debug --module "$(ProjectDir)$(OutputPath)$(TargetName).bhm" -p powershell -w ConsoleWindowClass
   ```
 
-Select the profile from Visual Studio's debug target dropdown and press **F5**. The module path is generated from `$(ProjectDir)$(OutputPath)$(TargetName).bhm`, so it follows the active build configuration automatically. Update `executablePath` in `Properties\launchSettings.json` if your local Blish HUD executable lives elsewhere.
+Select the profile from Visual Studio's debug target dropdown and press **F5**. The module path is generated from `$(ProjectDir)$(OutputPath)$(TargetName).bhm`, so it follows the active build configuration automatically. Update `executablePath` in `SigilRelicHUD\Properties\launchSettings.json` if your local Blish HUD executable lives elsewhere.
 
 ## Requirements
 
