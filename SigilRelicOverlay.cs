@@ -23,6 +23,7 @@ namespace entrhopi.SigilRelicHUD
         private readonly SettingEntry<bool> _showRelic;
         private readonly SettingEntry<bool> _showWeaponSet2;
         private readonly SettingEntry<bool> _showAquatic;
+        private readonly SettingEntry<bool> _showMissingSigils;
         private readonly SettingEntry<bool> _showTooltips;
         private readonly SettingEntry<OverlayIconSize> _iconSize;
         private readonly SettingEntry<OverlayAlignment> _alignment;
@@ -39,6 +40,7 @@ namespace entrhopi.SigilRelicHUD
         private bool _layoutShowRelic;
         private bool _layoutShowWeaponSet2;
         private bool _layoutShowAquatic;
+        private bool _layoutShowMissingSigils;
         private int _layoutIconSize;
         private int _hoveredIconIndex = -1;
         private bool _disposed;
@@ -49,6 +51,7 @@ namespace entrhopi.SigilRelicHUD
             SettingEntry<bool> showRelic,
             SettingEntry<bool> showWeaponSet2,
             SettingEntry<bool> showAquatic,
+            SettingEntry<bool> showMissingSigils,
             SettingEntry<bool> showTooltips,
             SettingEntry<OverlayIconSize> iconSize,
             SettingEntry<OverlayAlignment> alignment,
@@ -59,8 +62,9 @@ namespace entrhopi.SigilRelicHUD
             _showOverlay    = showOverlay ?? throw new ArgumentNullException(nameof(showOverlay));
             _showRelic      = showRelic ?? throw new ArgumentNullException(nameof(showRelic));
             _showWeaponSet2 = showWeaponSet2 ?? throw new ArgumentNullException(nameof(showWeaponSet2));
-            _showAquatic    = showAquatic ?? throw new ArgumentNullException(nameof(showAquatic));
-            _showTooltips   = showTooltips ?? throw new ArgumentNullException(nameof(showTooltips));
+            _showAquatic       = showAquatic ?? throw new ArgumentNullException(nameof(showAquatic));
+            _showMissingSigils = showMissingSigils ?? throw new ArgumentNullException(nameof(showMissingSigils));
+            _showTooltips      = showTooltips ?? throw new ArgumentNullException(nameof(showTooltips));
             _iconSize       = iconSize ?? throw new ArgumentNullException(nameof(iconSize));
             _alignment      = alignment ?? throw new ArgumentNullException(nameof(alignment));
             _offsetX        = offsetX ?? throw new ArgumentNullException(nameof(offsetX));
@@ -154,27 +158,29 @@ namespace entrhopi.SigilRelicHUD
              && _layoutShowRelic == _showRelic.Value
              && _layoutShowWeaponSet2 == _showWeaponSet2.Value
              && _layoutShowAquatic == _showAquatic.Value
+             && _layoutShowMissingSigils == _showMissingSigils.Value
              && _layoutIconSize == iconSize) {
                 return;
             }
 
-            _layoutEquipment      = equipment;
-            _layoutShowRelic      = _showRelic.Value;
-            _layoutShowWeaponSet2 = _showWeaponSet2.Value;
-            _layoutShowAquatic    = _showAquatic.Value;
-            _layoutIconSize       = iconSize;
+            _layoutEquipment         = equipment;
+            _layoutShowRelic         = _showRelic.Value;
+            _layoutShowWeaponSet2    = _showWeaponSet2.Value;
+            _layoutShowAquatic       = _showAquatic.Value;
+            _layoutShowMissingSigils = _showMissingSigils.Value;
+            _layoutIconSize          = iconSize;
 
             _icons.Clear();
 
             if (equipment != null) {
-                AddGroupIcons(equipment.WeaponSet1Sigils, EquipmentGroupKind.WeaponSet1);
+                AddWeaponGroupIcons(equipment, EquipmentGroupKind.WeaponSet1);
 
                 if (_layoutShowWeaponSet2) {
-                    AddGroupIcons(equipment.WeaponSet2Sigils, EquipmentGroupKind.WeaponSet2);
+                    AddWeaponGroupIcons(equipment, EquipmentGroupKind.WeaponSet2);
                 }
 
                 if (_layoutShowAquatic) {
-                    AddGroupIcons(equipment.AquaticSigils, EquipmentGroupKind.Aquatic);
+                    AddWeaponGroupIcons(equipment, EquipmentGroupKind.Aquatic);
                 }
 
                 if (_layoutShowRelic && equipment.RelicItemId.HasValue) {
@@ -222,6 +228,23 @@ namespace entrhopi.SigilRelicHUD
             HideTooltip();
         }
 
+        private void AddWeaponGroupIcons(CharacterEquipment equipment, EquipmentGroupKind group) {
+            List<int> slotIds = EquipmentSlots.GetSigilSlots(equipment, group, _service.GetItem);
+
+            for (int i = 0; i < slotIds.Count; i++) {
+                int itemId = slotIds[i];
+
+                if (itemId <= 0 && !_layoutShowMissingSigils) continue;
+
+                _icons.Add(new OverlayIcon {
+                    ItemId    = itemId,
+                    IsMissing = itemId <= 0,
+                    Group     = group,
+                    SlotIndex = i
+                });
+            }
+        }
+
         private void AddGroupIcons(int[] itemIds, EquipmentGroupKind group) {
             if (itemIds == null) return;
 
@@ -239,6 +262,21 @@ namespace entrhopi.SigilRelicHUD
         }
 
         private void UpdateTooltipContent(OverlayIcon icon) {
+            string groupLabel = GetGroupLabel(icon.Group);
+            string slotLine   = icon.Group == EquipmentGroupKind.Relic
+                                    ? groupLabel
+                                    : string.Format(SigilRelicHUDStrings.SlotFormat,
+                                                    groupLabel,
+                                                    icon.SlotIndex == 0 ? SigilRelicHUDStrings.SlotSigil1 : SigilRelicHUDStrings.SlotSigil2);
+
+            if (icon.IsMissing) {
+                _itemTooltipView.SetContent(SigilRelicHUDStrings.MissingSigilTitle,
+                                            new Color(255, 196, 96),
+                                            slotLine,
+                                            SigilRelicHUDStrings.MissingSigilHint);
+                return;
+            }
+
             ItemInfo itemInfo;
             bool hasItem = _service.TryGetItem(icon.ItemId, out itemInfo) && itemInfo != null;
 
@@ -249,13 +287,6 @@ namespace entrhopi.SigilRelicHUD
             Color titleColor = hasItem
                                    ? ItemTooltipView.GetRarityColor(itemInfo.Rarity)
                                    : Color.White;
-
-            string groupLabel = GetGroupLabel(icon.Group);
-            string slotLine   = icon.Group == EquipmentGroupKind.Relic
-                                    ? groupLabel
-                                    : string.Format(SigilRelicHUDStrings.SlotFormat,
-                                                    groupLabel,
-                                                    icon.SlotIndex == 0 ? SigilRelicHUDStrings.SlotSigil1 : SigilRelicHUDStrings.SlotSigil2);
 
             string effect = hasItem ? itemInfo.Effect : null;
 
@@ -304,6 +335,11 @@ namespace entrhopi.SigilRelicHUD
 
                 bool hovered = i == _hoveredIconIndex;
 
+                if (icon.IsMissing) {
+                    PaintMissingIcon(spriteBatch, rect, hovered);
+                    continue;
+                }
+
                 spriteBatch.DrawOnCtrl(this,
                                        ContentService.Textures.Pixel,
                                        new Rectangle(rect.X - BorderSize, rect.Y - BorderSize, rect.Width + (BorderSize * 2), rect.Height + (BorderSize * 2)),
@@ -321,6 +357,40 @@ namespace entrhopi.SigilRelicHUD
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Draws a dim placeholder for an empty weapon sigil slot: a dark slot with a thin inner
+        /// frame and a centered plus sign.
+        /// </summary>
+        private void PaintMissingIcon(SpriteBatch spriteBatch, Rectangle rect, bool hovered) {
+            Color borderColor = hovered ? new Color(235, 235, 235, 255) : new Color(122, 98, 58, 235);
+            Color innerColor  = hovered ? new Color(214, 186, 128, 225) : new Color(142, 116, 72, 185);
+            Color plusColor   = hovered ? new Color(255, 244, 208, 235) : new Color(196, 168, 112, 205);
+            Color fillColor   = new Color(22, 18, 28, 220);
+
+            spriteBatch.DrawOnCtrl(this,
+                                   ContentService.Textures.Pixel,
+                                   new Rectangle(rect.X - BorderSize, rect.Y - BorderSize, rect.Width + (BorderSize * 2), rect.Height + (BorderSize * 2)),
+                                   borderColor);
+
+            spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, rect, fillColor);
+
+            int inset = Math.Max(3, rect.Width / 8);
+            var inner = new Rectangle(rect.X + inset, rect.Y + inset, rect.Width - (inset * 2), rect.Height - (inset * 2));
+
+            spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, new Rectangle(inner.X, inner.Y, inner.Width, 1), innerColor);
+            spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, new Rectangle(inner.X, inner.Bottom - 1, inner.Width, 1), innerColor);
+            spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, new Rectangle(inner.X, inner.Y, 1, inner.Height), innerColor);
+            spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, new Rectangle(inner.Right - 1, inner.Y, 1, inner.Height), innerColor);
+
+            int thickness = Math.Max(2, rect.Width / 16);
+            int arm       = Math.Max(4, rect.Width / 4);
+            int cx        = rect.Center.X;
+            int cy        = rect.Center.Y;
+
+            spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, new Rectangle(cx - arm, cy - (thickness / 2), arm * 2, thickness), plusColor);
+            spriteBatch.DrawOnCtrl(this, ContentService.Textures.Pixel, new Rectangle(cx - (thickness / 2), cy - arm, thickness, arm * 2), plusColor);
         }
 
         protected override void DisposeControl() {
@@ -341,6 +411,7 @@ namespace entrhopi.SigilRelicHUD
         private sealed class OverlayIcon
         {
             public int ItemId;
+            public bool IsMissing;
             public EquipmentGroupKind Group;
             public int SlotIndex;
             public Rectangle Bounds;

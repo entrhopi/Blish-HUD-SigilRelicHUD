@@ -54,6 +54,12 @@
   <data name="ShowAquaticDescription" xml:space="preserve">
     <value>Zeigt die Sigille der Wasserwaffen. Die Gruppe wird ausgeblendet, wenn keine Wassersigille ausgerüstet sind.</value>
   </data>
+  <data name="ShowMissingSigilsLabel" xml:space="preserve">
+    <value>Fehlende Sigille anzeigen</value>
+  </data>
+  <data name="ShowMissingSigilsDescription" xml:space="preserve">
+    <value>Zeigt einen gedimmten Platzhalter, wenn eine ausgerüstete Waffe in einem ihrer Sigillplätze kein Sigill hat.</value>
+  </data>
   <data name="ShowTooltipsLabel" xml:space="preserve">
     <value>Tooltips anzeigen</value>
   </data>
@@ -131,5 +137,11 @@
   </data>
   <data name="UnknownItem" xml:space="preserve">
     <value>Gegenstand {0}</value>
+  </data>
+  <data name="MissingSigilTitle" xml:space="preserve">
+    <value>Leerer Sigillplatz</value>
+  </data>
+  <data name="MissingSigilHint" xml:space="preserve">
+    <value>In diesem Platz ist kein Sigill ausgerüstet.</value>
   </data>
 </root>

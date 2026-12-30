@@ -46,6 +46,8 @@ namespace entrhopi.SigilRelicHUD
         public static string ShowWeaponSet2Description => Get(nameof(ShowWeaponSet2Description));
         public static string ShowAquaticLabel => Get(nameof(ShowAquaticLabel));
         public static string ShowAquaticDescription => Get(nameof(ShowAquaticDescription));
+        public static string ShowMissingSigilsLabel => Get(nameof(ShowMissingSigilsLabel));
+        public static string ShowMissingSigilsDescription => Get(nameof(ShowMissingSigilsDescription));
         public static string ShowTooltipsLabel => Get(nameof(ShowTooltipsLabel));
         public static string ShowTooltipsDescription => Get(nameof(ShowTooltipsDescription));
 
@@ -76,5 +78,7 @@ namespace entrhopi.SigilRelicHUD
         public static string SlotSigil2 => Get(nameof(SlotSigil2));
         public static string SlotFormat => Get(nameof(SlotFormat));
         public static string UnknownItem => Get(nameof(UnknownItem));
+        public static string MissingSigilTitle => Get(nameof(MissingSigilTitle));
+        public static string MissingSigilHint => Get(nameof(MissingSigilHint));
     }
 }

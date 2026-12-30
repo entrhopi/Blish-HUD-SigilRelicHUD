@@ -72,6 +72,12 @@ namespace entrhopi.SigilRelicHUD
             }
         }
 
+        public ItemInfo GetItem(int itemId) {
+            ItemInfo itemInfo;
+
+            return this.TryGetItem(itemId, out itemInfo) ? itemInfo : null;
+        }
+
         public void Start() {
             if (_started) return;
 
@@ -345,7 +351,31 @@ namespace entrhopi.SigilRelicHUD
             return a.RelicItemId == b.RelicItemId
                 && a.WeaponSet1Sigils.SequenceEqual(b.WeaponSet1Sigils)
                 && a.WeaponSet2Sigils.SequenceEqual(b.WeaponSet2Sigils)
-                && a.AquaticSigils.SequenceEqual(b.AquaticSigils);
+                && a.AquaticSigils.SequenceEqual(b.AquaticSigils)
+                && WeaponsEqual(a.Weapons, b.Weapons);
+        }
+
+        private static bool WeaponsEqual(EquippedWeapon[] a, EquippedWeapon[] b) {
+            if (a == null || b == null) return a == b;
+            if (a.Length != b.Length) return false;
+
+            for (int i = 0; i < a.Length; i++) {
+                EquippedWeapon left  = a[i];
+                EquippedWeapon right = b[i];
+
+                if (left == null || right == null) {
+                    if (left != right) return false;
+                    continue;
+                }
+
+                if (!string.Equals(left.Slot, right.Slot, StringComparison.Ordinal)
+                 || left.ItemId != right.ItemId
+                 || !(left.Upgrades ?? Array.Empty<int>()).SequenceEqual(right.Upgrades ?? Array.Empty<int>())) {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         private static string DescribeError(Exception ex) {
@@ -357,12 +387,13 @@ namespace entrhopi.SigilRelicHUD
         }
 
         private static void LogEquipment(CharacterEquipment equipment) {
-            Logger.Debug("Loaded equipment for {character}: set1=[{set1}] set2=[{set2}] aquatic=[{aquatic}] relic={relic} (relic slot: {relicDetails}).",
+            Logger.Debug("Loaded equipment for {character}: set1=[{set1}] set2=[{set2}] aquatic=[{aquatic}] relic={relic} weapons=[{weapons}] (relic slot: {relicDetails}).",
                          equipment.CharacterName,
                          string.Join(",", equipment.WeaponSet1Sigils),
                          string.Join(",", equipment.WeaponSet2Sigils),
                          string.Join(",", equipment.AquaticSigils),
                          equipment.RelicItemId?.ToString() ?? "none",
+                         string.Join(" ", (equipment.Weapons ?? Array.Empty<EquippedWeapon>()).Select(w => w.Slot + ":" + w.ItemId + "[" + string.Join("/", w.Upgrades ?? Array.Empty<int>()) + "]")),
                          equipment.RelicSlotDetails ?? "none");
         }
 

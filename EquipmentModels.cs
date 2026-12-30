@@ -18,17 +18,37 @@ namespace entrhopi.SigilRelicHUD
     }
 
     /// <summary>
+    /// A weapon equipped in one of the active weapon slots.
+    /// </summary>
+    internal sealed class EquippedWeapon
+    {
+        public string Slot { get; set; }
+        public int ItemId { get; set; }
+        public int[] Upgrades { get; set; } = Array.Empty<int>();
+    }
+
+    /// <summary>
     /// The sigils and relic currently equipped on a character (active equipment tab only).
     /// </summary>
     internal sealed class CharacterEquipment
     {
         public const int LegendaryRelicItemId = 101582;
 
+        private static readonly string[] WeaponSlotNames = {
+            "WeaponA1",
+            "WeaponA2",
+            "WeaponB1",
+            "WeaponB2",
+            "WeaponAquaticA",
+            "WeaponAquaticB"
+        };
+
         public string CharacterName { get; set; }
         public int[] WeaponSet1Sigils { get; set; } = Array.Empty<int>();
         public int[] WeaponSet2Sigils { get; set; } = Array.Empty<int>();
         public int[] AquaticSigils { get; set; } = Array.Empty<int>();
         public int? RelicItemId { get; set; }
+        public EquippedWeapon[] Weapons { get; set; } = Array.Empty<EquippedWeapon>();
 
         /// <summary>
         /// Diagnostic description of the Relic slot entry as returned by the API.
@@ -46,6 +66,8 @@ namespace entrhopi.SigilRelicHUD
                 if (this.RelicItemId.HasValue) {
                     ids = ids.Concat(new[] { this.RelicItemId.Value });
                 }
+
+                ids = ids.Concat(this.Weapons.Select(weapon => weapon.ItemId));
 
                 return ids.Where(id => id > 0).Distinct();
             }
@@ -69,12 +91,29 @@ namespace entrhopi.SigilRelicHUD
             CharacterEquipmentItem relicEntry;
             bySlot.TryGetValue("Relic", out relicEntry);
 
+            var weapons = new List<EquippedWeapon>();
+
+            foreach (string slotName in WeaponSlotNames) {
+                CharacterEquipmentItem weaponEntry;
+
+                if (!bySlot.TryGetValue(slotName, out weaponEntry) || weaponEntry.Id <= 0) continue;
+
+                weapons.Add(new EquippedWeapon {
+                    Slot     = slotName,
+                    ItemId   = weaponEntry.Id,
+                    Upgrades = weaponEntry.Upgrades != null
+                                   ? weaponEntry.Upgrades.Where(id => id > 0).ToArray()
+                                   : Array.Empty<int>()
+                });
+            }
+
             return new CharacterEquipment {
                 CharacterName    = characterName,
                 WeaponSet1Sigils = CollectSigils(bySlot, "WeaponA1", "WeaponA2"),
                 WeaponSet2Sigils = CollectSigils(bySlot, "WeaponB1", "WeaponB2"),
                 AquaticSigils    = CollectSigils(bySlot, "WeaponAquaticA", "WeaponAquaticB"),
                 RelicItemId      = ResolveRelicItemId(relicEntry),
+                Weapons          = weapons.ToArray(),
                 RelicSlotDetails = DescribeRelicEntry(relicEntry)
             };
         }
@@ -152,6 +191,7 @@ namespace entrhopi.SigilRelicHUD
         public string Effect { get; set; }
         public string Rarity { get; set; }
         public bool IsRelic { get; set; }
+        public bool IsTwoHanded { get; set; }
 
         public static ItemInfo FromApi(Item item) {
             if (item == null) return null;
@@ -167,14 +207,37 @@ namespace entrhopi.SigilRelicHUD
                 effect = CleanText(item.Description);
             }
 
+            var weapon = item as ItemWeapon;
+
             return new ItemInfo {
-                Id      = item.Id,
-                Name    = item.Name,
-                IconUrl = item.Icon.Url?.ToString(),
-                Effect  = effect,
-                Rarity  = item.Rarity?.RawValue,
-                IsRelic = string.Equals(item.Type?.RawValue, "Relic", StringComparison.OrdinalIgnoreCase)
+                Id         = item.Id,
+                Name       = item.Name,
+                IconUrl    = item.Icon.Url?.ToString(),
+                Effect     = effect,
+                Rarity     = item.Rarity?.RawValue,
+                IsRelic    = string.Equals(item.Type?.RawValue, "Relic", StringComparison.OrdinalIgnoreCase),
+                IsTwoHanded = weapon != null && IsTwoHandedWeapon(weapon.Details?.Type)
             };
+        }
+
+        private static bool IsTwoHandedWeapon(ApiEnum<ItemWeaponType> weaponType) {
+            if (weaponType == null) return false;
+
+            switch (weaponType.Value) {
+                case ItemWeaponType.Greatsword:
+                case ItemWeaponType.Hammer:
+                case ItemWeaponType.LongBow:
+                case ItemWeaponType.Rifle:
+                case ItemWeaponType.ShortBow:
+                case ItemWeaponType.Staff:
+                case ItemWeaponType.Harpoon:
+                case ItemWeaponType.Speargun:
+                case ItemWeaponType.Trident:
+                case ItemWeaponType.ToyTwoHanded:
+                    return true;
+                default:
+                    return false;
+            }
         }
 
         public static string CleanText(string text) {

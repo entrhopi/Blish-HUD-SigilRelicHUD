@@ -16,6 +16,7 @@ namespace entrhopi.SigilRelicHUD
         private const string ShowRelicSetting        = "ShowRelic";
         private const string ShowWeaponSet2Setting   = "ShowWeaponSet2";
         private const string ShowAquaticSetting      = "ShowAquaticSigils";
+        private const string ShowMissingSigilsSetting = "ShowMissingSigils";
         private const string ShowTooltipsSetting     = "ShowTooltips";
         private const string IconSizePresetSetting   = "IconSizePreset";
         private const string AlignmentSetting        = "Alignment";
@@ -36,6 +37,7 @@ namespace entrhopi.SigilRelicHUD
         private SettingEntry<bool> _showRelic;
         private SettingEntry<bool> _showWeaponSet2;
         private SettingEntry<bool> _showAquatic;
+        private SettingEntry<bool> _showMissingSigils;
         private SettingEntry<bool> _showTooltips;
         private SettingEntry<OverlayIconSize> _iconSize;
         private SettingEntry<OverlayAlignment> _alignment;
@@ -73,6 +75,12 @@ namespace entrhopi.SigilRelicHUD
                 true,
                 () => SigilRelicHUDStrings.ShowAquaticLabel,
                 () => SigilRelicHUDStrings.ShowAquaticDescription);
+
+            _showMissingSigils = settings.DefineSetting(
+                ShowMissingSigilsSetting,
+                true,
+                () => SigilRelicHUDStrings.ShowMissingSigilsLabel,
+                () => SigilRelicHUDStrings.ShowMissingSigilsDescription);
 
             _showTooltips = settings.DefineSetting(
                 ShowTooltipsSetting,
@@ -116,6 +124,7 @@ namespace entrhopi.SigilRelicHUD
                 _showRelic,
                 _showWeaponSet2,
                 _showAquatic,
+                _showMissingSigils,
                 _showTooltips,
                 _iconSize,
                 _alignment,
@@ -147,6 +156,7 @@ namespace entrhopi.SigilRelicHUD
                 _showRelic,
                 _showWeaponSet2,
                 _showAquatic,
+                _showMissingSigils,
                 _showTooltips,
                 _iconSize,
                 _alignment,

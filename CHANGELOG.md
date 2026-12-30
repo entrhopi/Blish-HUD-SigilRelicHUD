@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Missing-sigil indicator: empty weapon sigil slots (such as a two-handed weapon with only one sigil or an off-hand without a sigil) are shown as dim placeholder slots with a tooltip. Can be toggled with the "Show missing sigils" setting.
+
 ### Changed
 
 - Default overlay settings: Small icon size, horizontal offset 73 and vertical offset 175.

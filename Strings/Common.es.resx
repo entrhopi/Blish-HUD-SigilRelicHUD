@@ -54,6 +54,12 @@
   <data name="ShowAquaticDescription" xml:space="preserve">
     <value>Muestra los sigilos equipados en tus armas acuáticas. El grupo se oculta si no hay sigilos acuáticos equipados.</value>
   </data>
+  <data name="ShowMissingSigilsLabel" xml:space="preserve">
+    <value>Mostrar sigilos faltantes</value>
+  </data>
+  <data name="ShowMissingSigilsDescription" xml:space="preserve">
+    <value>Muestra un espacio tenue cuando un arma equipada no tiene sigilo en uno de sus espacios de sigilo.</value>
+  </data>
   <data name="ShowTooltipsLabel" xml:space="preserve">
     <value>Mostrar información sobre herramientas</value>
   </data>
@@ -131,5 +137,11 @@
   </data>
   <data name="UnknownItem" xml:space="preserve">
     <value>Objeto {0}</value>
+  </data>
+  <data name="MissingSigilTitle" xml:space="preserve">
+    <value>Espacio de sigilo vacío</value>
+  </data>
+  <data name="MissingSigilHint" xml:space="preserve">
+    <value>No hay ningún sigilo equipado en este espacio.</value>
   </data>
 </root>

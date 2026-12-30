@@ -45,6 +45,7 @@ namespace entrhopi.SigilRelicHUD
         private readonly SettingEntry<bool> _showRelic;
         private readonly SettingEntry<bool> _showWeaponSet2;
         private readonly SettingEntry<bool> _showAquatic;
+        private readonly SettingEntry<bool> _showMissingSigils;
         private readonly SettingEntry<bool> _showTooltips;
         private readonly SettingEntry<OverlayIconSize> _iconSize;
         private readonly SettingEntry<OverlayAlignment> _alignment;
@@ -60,6 +61,7 @@ namespace entrhopi.SigilRelicHUD
         private Checkbox _showRelicCheckbox;
         private Checkbox _showWeaponSet2Checkbox;
         private Checkbox _showAquaticCheckbox;
+        private Checkbox _showMissingSigilsCheckbox;
         private Checkbox _showTooltipsCheckbox;
         private DropdownRow<OverlayIconSize> _iconSizeRow;
         private DropdownRow<OverlayAlignment> _alignmentRow;
@@ -77,6 +79,7 @@ namespace entrhopi.SigilRelicHUD
             SettingEntry<bool> showRelic,
             SettingEntry<bool> showWeaponSet2,
             SettingEntry<bool> showAquatic,
+            SettingEntry<bool> showMissingSigils,
             SettingEntry<bool> showTooltips,
             SettingEntry<OverlayIconSize> iconSize,
             SettingEntry<OverlayAlignment> alignment,
@@ -87,8 +90,9 @@ namespace entrhopi.SigilRelicHUD
             _showOverlay    = showOverlay ?? throw new ArgumentNullException(nameof(showOverlay));
             _showRelic      = showRelic ?? throw new ArgumentNullException(nameof(showRelic));
             _showWeaponSet2 = showWeaponSet2 ?? throw new ArgumentNullException(nameof(showWeaponSet2));
-            _showAquatic    = showAquatic ?? throw new ArgumentNullException(nameof(showAquatic));
-            _showTooltips   = showTooltips ?? throw new ArgumentNullException(nameof(showTooltips));
+            _showAquatic       = showAquatic ?? throw new ArgumentNullException(nameof(showAquatic));
+            _showMissingSigils = showMissingSigils ?? throw new ArgumentNullException(nameof(showMissingSigils));
+            _showTooltips      = showTooltips ?? throw new ArgumentNullException(nameof(showTooltips));
             _iconSize       = iconSize ?? throw new ArgumentNullException(nameof(iconSize));
             _alignment      = alignment ?? throw new ArgumentNullException(nameof(alignment));
             _offsetX        = offsetX ?? throw new ArgumentNullException(nameof(offsetX));
@@ -135,6 +139,7 @@ namespace entrhopi.SigilRelicHUD
             _showRelicCheckbox = MakeCheckbox(SigilRelicHUDStrings.ShowRelicLabel, SigilRelicHUDStrings.ShowRelicDescription, _showRelic, contentWidth);
             _showWeaponSet2Checkbox = MakeCheckbox(SigilRelicHUDStrings.ShowWeaponSet2Label, SigilRelicHUDStrings.ShowWeaponSet2Description, _showWeaponSet2, contentWidth);
             _showAquaticCheckbox = MakeCheckbox(SigilRelicHUDStrings.ShowAquaticLabel, SigilRelicHUDStrings.ShowAquaticDescription, _showAquatic, contentWidth);
+            _showMissingSigilsCheckbox = MakeCheckbox(SigilRelicHUDStrings.ShowMissingSigilsLabel, SigilRelicHUDStrings.ShowMissingSigilsDescription, _showMissingSigils, contentWidth);
             _showTooltipsCheckbox = MakeCheckbox(SigilRelicHUDStrings.ShowTooltipsLabel, SigilRelicHUDStrings.ShowTooltipsDescription, _showTooltips, contentWidth);
 
             _iconSizeRow = MakeDropdownRow(SigilRelicHUDStrings.IconSizeLabel,
@@ -178,8 +183,9 @@ namespace entrhopi.SigilRelicHUD
             _showOverlay.SettingChanged    += OnBoolSettingChanged;
             _showRelic.SettingChanged      += OnBoolSettingChanged;
             _showWeaponSet2.SettingChanged += OnBoolSettingChanged;
-            _showAquatic.SettingChanged    += OnBoolSettingChanged;
-            _showTooltips.SettingChanged   += OnBoolSettingChanged;
+            _showAquatic.SettingChanged       += OnBoolSettingChanged;
+            _showMissingSigils.SettingChanged += OnBoolSettingChanged;
+            _showTooltips.SettingChanged      += OnBoolSettingChanged;
             _iconSize.SettingChanged       += OnIconSizeSettingChanged;
             _offsetX.SettingChanged        += OnIntSettingChanged;
             _offsetY.SettingChanged        += OnIntSettingChanged;
@@ -359,9 +365,11 @@ namespace entrhopi.SigilRelicHUD
             Point screenSize = GameService.Graphics.SpriteScreen.Size;
             int iconSize = OverlayAnchor.GetIconSize(_iconSize.Value);
             Point overlaySize = OverlayMetrics.ComputeSize(_service.Equipment,
+                                                           _service.GetItem,
                                                            _showRelic.Value,
                                                            _showWeaponSet2.Value,
                                                            _showAquatic.Value,
+                                                           _showMissingSigils.Value,
                                                            iconSize);
 
             return OverlayAnchor.GetOffsetLimits(screenSize, overlaySize, _alignment.Value);
@@ -440,6 +448,8 @@ namespace entrhopi.SigilRelicHUD
             _showWeaponSet2Checkbox.BasicTooltipText = SigilRelicHUDStrings.ShowWeaponSet2Description;
             _showAquaticCheckbox.Text                = SigilRelicHUDStrings.ShowAquaticLabel;
             _showAquaticCheckbox.BasicTooltipText    = SigilRelicHUDStrings.ShowAquaticDescription;
+            _showMissingSigilsCheckbox.Text             = SigilRelicHUDStrings.ShowMissingSigilsLabel;
+            _showMissingSigilsCheckbox.BasicTooltipText = SigilRelicHUDStrings.ShowMissingSigilsDescription;
             _showTooltipsCheckbox.Text               = SigilRelicHUDStrings.ShowTooltipsLabel;
             _showTooltipsCheckbox.BasicTooltipText   = SigilRelicHUDStrings.ShowTooltipsDescription;
 
@@ -495,8 +505,9 @@ namespace entrhopi.SigilRelicHUD
                 _showOverlayCheckbox.Checked    = _showOverlay.Value;
                 _showRelicCheckbox.Checked      = _showRelic.Value;
                 _showWeaponSet2Checkbox.Checked = _showWeaponSet2.Value;
-                _showAquaticCheckbox.Checked    = _showAquatic.Value;
-                _showTooltipsCheckbox.Checked   = _showTooltips.Value;
+                _showAquaticCheckbox.Checked       = _showAquatic.Value;
+                _showMissingSigilsCheckbox.Checked = _showMissingSigils.Value;
+                _showTooltipsCheckbox.Checked      = _showTooltips.Value;
 
                 SyncDropdownRow(_iconSizeRow);
                 SyncDropdownRow(_alignmentRow);
@@ -604,8 +615,9 @@ namespace entrhopi.SigilRelicHUD
             _showOverlay.SettingChanged    -= OnBoolSettingChanged;
             _showRelic.SettingChanged      -= OnBoolSettingChanged;
             _showWeaponSet2.SettingChanged -= OnBoolSettingChanged;
-            _showAquatic.SettingChanged    -= OnBoolSettingChanged;
-            _showTooltips.SettingChanged   -= OnBoolSettingChanged;
+            _showAquatic.SettingChanged       -= OnBoolSettingChanged;
+            _showMissingSigils.SettingChanged -= OnBoolSettingChanged;
+            _showTooltips.SettingChanged      -= OnBoolSettingChanged;
             _iconSize.SettingChanged       -= OnIconSizeSettingChanged;
             _offsetX.SettingChanged        -= OnIntSettingChanged;
             _offsetY.SettingChanged        -= OnIntSettingChanged;
@@ -629,6 +641,7 @@ namespace entrhopi.SigilRelicHUD
             _showRelicCheckbox = null;
             _showWeaponSet2Checkbox = null;
             _showAquaticCheckbox = null;
+            _showMissingSigilsCheckbox = null;
             _showTooltipsCheckbox = null;
             _iconSizeRow = null;
             _alignmentRow = null;

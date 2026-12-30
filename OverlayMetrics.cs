@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using System;
+using System.Collections.Generic;
 
 namespace entrhopi.SigilRelicHUD
 {
@@ -23,28 +24,35 @@ namespace entrhopi.SigilRelicHUD
         }
 
         /// <summary>
-        /// Computes the size of the icon row for the given equipment and visibility settings.
-        /// Matches the layout built by <see cref="SigilRelicOverlay"/>.
+        /// Computes the size of the icon row for the given equipment, item lookup and visibility
+        /// settings. Matches the layout built by <see cref="SigilRelicOverlay"/>.
         /// </summary>
-        public static Point ComputeSize(CharacterEquipment equipment, bool showRelic, bool showWeaponSet2, bool showAquatic, int iconSize) {
+        public static Point ComputeSize(
+            CharacterEquipment equipment,
+            Func<int, ItemInfo> getItemInfo,
+            bool showRelic,
+            bool showWeaponSet2,
+            bool showAquatic,
+            bool showMissingSigils,
+            int iconSize) {
             if (equipment == null) return Point.Zero;
 
             int icons  = 0;
             int groups = 0;
             int gaps   = 0;
 
-            AddGroup(equipment.WeaponSet1Sigils, ref icons, ref groups, ref gaps);
+            AddGroup(EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.WeaponSet1, getItemInfo), showMissingSigils, ref icons, ref groups, ref gaps);
 
             if (showWeaponSet2) {
-                AddGroup(equipment.WeaponSet2Sigils, ref icons, ref groups, ref gaps);
+                AddGroup(EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.WeaponSet2, getItemInfo), showMissingSigils, ref icons, ref groups, ref gaps);
             }
 
             if (showAquatic) {
-                AddGroup(equipment.AquaticSigils, ref icons, ref groups, ref gaps);
+                AddGroup(EquipmentSlots.GetSigilSlots(equipment, EquipmentGroupKind.Aquatic, getItemInfo), showMissingSigils, ref icons, ref groups, ref gaps);
             }
 
             if (showRelic && equipment.RelicItemId.HasValue) {
-                AddGroup(new[] { equipment.RelicItemId.Value }, ref icons, ref groups, ref gaps);
+                AddGroup(new List<int> { equipment.RelicItemId.Value }, showMissingSigils, ref icons, ref groups, ref gaps);
             }
 
             if (icons == 0) return Point.Zero;
@@ -55,13 +63,13 @@ namespace entrhopi.SigilRelicHUD
             return new Point(width, height);
         }
 
-        private static void AddGroup(int[] itemIds, ref int icons, ref int groups, ref int gaps) {
-            if (itemIds == null) return;
+        private static void AddGroup(List<int> slotIds, bool includeMissing, ref int icons, ref int groups, ref int gaps) {
+            if (slotIds == null) return;
 
             int count = 0;
 
-            foreach (int itemId in itemIds) {
-                if (itemId > 0) count++;
+            foreach (int itemId in slotIds) {
+                if (itemId > 0 || includeMissing) count++;
             }
 
             if (count == 0) return;
